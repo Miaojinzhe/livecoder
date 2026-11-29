@@ -35,6 +35,16 @@ select:hover{border-color:var(--line)}
 .toolbar .iconbtn:hover{background:var(--panel2)}
 .toolbar .iconbtn .ico{font-size:16px;line-height:1}
 .toolbar .iconbtn .lbl{font-size:10px;line-height:1;white-space:nowrap;letter-spacing:0}
+/* 更多菜单 */
+.more-wrap{position:relative;flex:0 0 auto}
+.more-menu{display:none;position:absolute;top:calc(100% + 6px);right:0;z-index:40;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:8px;min-width:250px}
+.more-menu.open{display:block}
+.more-title{font-size:10px;color:var(--dim);font-weight:600;letter-spacing:.5px;padding:8px 8px 4px}
+.more-grid{display:flex;flex-wrap:wrap;gap:2px}
+.more-grid .iconbtn{width:auto;min-width:56px;height:52px;flex:1 1 56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px;border-radius:9px}
+.more-grid .iconbtn:hover{background:var(--panel2)}
+.more-grid .iconbtn .ico{font-size:16px;line-height:1}
+.more-grid .iconbtn .lbl{font-size:10px;line-height:1;white-space:nowrap}
 .workspace{flex:1;min-height:0;display:grid;grid-template-columns:52% 5px 48%}
 .pane{min-width:0;min-height:0;display:flex;flex-direction:column}
 .preview-pane{background:var(--previewBg)}
@@ -162,6 +172,9 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
   .status{display:none}.mini{font-size:10px}
 }
 </style>
+<script>/* lz-string 1.5.0 (MIT) · 用于分享链接压缩 */
+var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-$",e={};function t(r,o){if(!e[r]){e[r]={};for(var n=0;n<r.length;n++)e[r][r.charAt(n)]=n}return e[r][o]}var i={compressToBase64:function(r){if(null==r)return"";var n=i._compress(r,6,function(r){return o.charAt(r)});switch(n.length%4){default:case 0:return n;case 1:return n+"===";case 2:return n+"==";case 3:return n+"="}},decompressFromBase64:function(r){return null==r?"":""==r?null:i._decompress(r.length,32,function(n){return t(o,r.charAt(n))})},compressToUTF16:function(o){return null==o?"":i._compress(o,15,function(o){return r(o+32)})+" "},decompressFromUTF16:function(r){return null==r?"":""==r?null:i._decompress(r.length,16384,function(o){return r.charCodeAt(o)-32})},compressToUint8Array:function(r){for(var o=i.compress(r),n=new Uint8Array(2*o.length),e=0,t=o.length;e<t;e++){var s=o.charCodeAt(e);n[2*e]=s>>>8,n[2*e+1]=s%256}return n},decompressFromUint8Array:function(o){if(null==o)return i.decompress(o);for(var n=new Array(o.length/2),e=0,t=n.length;e<t;e++)n[e]=256*o[2*e]+o[2*e+1];var s=[];return n.forEach(function(o){s.push(r(o))}),i.decompress(s.join(""))},compressToEncodedURIComponent:function(r){return null==r?"":i._compress(r,6,function(r){return n.charAt(r)})},decompressFromEncodedURIComponent:function(r){return null==r?"":""==r?null:(r=r.replace(/ /g,"+"),i._decompress(r.length,32,function(o){return t(n,r.charAt(o))}))},compress:function(o){return i._compress(o,16,function(o){return r(o)})},_compress:function(r,o,n){if(null==r)return"";var e,t,i,s={},u={},a="",p="",c="",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<r.length;i+=1)if(a=r.charAt(i),Object.prototype.hasOwnProperty.call(s,a)||(s[a]=f++,u[a]=!0),p=c+a,Object.prototype.hasOwnProperty.call(s,p))c=p;else{if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++),s[p]=f++,c=String(a)}if(""!==c){if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++)}for(t=2,e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;for(;;){if(m<<=1,v==o-1){d.push(n(m));break}v++}return d.join("")},decompress:function(r){return null==r?"":""==r?null:i._decompress(r.length,32768,function(o){return r.charCodeAt(o)})},_decompress:function(o,n,e){var t,i,s,u,a,p,c,l=[],f=4,h=4,d=3,m="",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,a=Math.pow(2,2),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 2:return""}for(l[3]=c,i=c,v.push(c);;){if(g.index>o)return"";for(s=0,a=Math.pow(2,d),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(c=s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 2:return v.join("")}if(0==f&&(f=Math.pow(2,d),d++),l[c])m=l[c];else{if(c!==h)return null;m=i+i.charAt(0)}v.push(m),l[h++]=i+m.charAt(0),i=m,0==--f&&(f=Math.pow(2,d),d++)}}};return i}();"function"==typeof define&&define.amd?define(function(){return LZString}):"undefined"!=typeof module&&null!=module?module.exports=LZString:"undefined"!=typeof angular&&null!=angular&&angular.module("LZString",[]).factory("LZString",function(){return LZString});
+</script>
 </head>
 <body>
 <header class="toolbar">
@@ -169,25 +182,37 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
   <div class="actions">
     <select id="workSelect" title="切换作品"></select>
     <button id="newWorkBtn" class="iconbtn" title="新建作品"><span class="ico">➕</span><span class="lbl">新建</span></button>
-    <button id="renameWorkBtn" class="iconbtn" title="重命名当前作品"><span class="ico">✏️</span><span class="lbl">重命名</span></button>
-    <button id="deleteWorkBtn" class="iconbtn danger" title="删除当前作品"><span class="ico">🗑</span><span class="lbl">删除</span></button>
-    <span class="sep"></span>
     <select id="templateSelect" title="加载示例模板"></select>
     <span class="sep"></span>
-    <button id="formatBtn" class="iconbtn" title="格式化当前代码 (Ctrl+Shift+F)"><span class="ico">{}</span><span class="lbl">格式化</span></button>
     <button id="runBtn" class="iconbtn primary" title="刷新预览 (Ctrl+Enter)"><span class="ico">⟳</span><span class="lbl">运行</span></button>
-    <button id="downloadBtn" class="iconbtn" title="导出为 HTML 文件"><span class="ico">⬇</span><span class="lbl">下载</span></button>
-    <button id="fullscreenBtn" class="iconbtn" title="全屏预览"><span class="ico">⛶</span><span class="lbl">全屏</span></button>
-    <span class="sep"></span>
-    <button id="exportWorksBtn" class="iconbtn" title="导出所有作品为备份文件"><span class="ico">📤</span><span class="lbl">备份</span></button>
-    <button id="importWorksBtn" class="iconbtn" title="从备份文件导入作品"><span class="ico">📥</span><span class="lbl">导入</span></button>
-    <button id="undoBtn" class="iconbtn" title="回退到上一个版本"><span class="ico">⏪</span><span class="lbl">回退</span></button>
     <button id="historyBtn" class="iconbtn" title="查看版本历史"><span class="ico">🕐</span><span class="lbl">历史</span></button>
-    <button id="shareBtn" class="iconbtn primary" title="复制作品分享链接"><span class="ico">🔗</span><span class="lbl">分享</span></button>
     <button id="learnBtn" class="iconbtn primary" title="零基础学编程"><span class="ico">🎓</span><span class="lbl">学习</span></button>
+    <button id="shareBtn" class="iconbtn primary" title="复制作品分享链接"><span class="ico">🔗</span><span class="lbl">分享</span></button>
     <button id="helpBtn" class="iconbtn" title="新手帮助"><span class="ico">❓</span><span class="lbl">帮助</span></button>
-    <button id="resetBtn" class="iconbtn" title="重置当前示例代码"><span class="ico">↺</span><span class="lbl">重置</span></button>
     <button id="mobileViewBtn" class="iconbtn mobile-only" title="切换编辑/预览"><span class="ico">📱</span><span class="lbl">视图</span></button>
+    <div class="more-wrap">
+      <button id="moreBtn" class="iconbtn" title="更多功能"><span class="ico">⋯</span><span class="lbl">更多</span></button>
+      <div class="more-menu" id="moreMenu">
+        <div class="more-title">作品管理</div>
+        <div class="more-grid">
+          <button id="renameWorkBtn" class="iconbtn" title="重命名当前作品"><span class="ico">✏️</span><span class="lbl">重命名</span></button>
+          <button id="deleteWorkBtn" class="iconbtn danger" title="删除当前作品"><span class="ico">🗑</span><span class="lbl">删除</span></button>
+          <button id="undoBtn" class="iconbtn" title="回退到上一个版本"><span class="ico">⏪</span><span class="lbl">回退</span></button>
+          <button id="resetBtn" class="iconbtn" title="重置当前示例代码"><span class="ico">↺</span><span class="lbl">重置</span></button>
+        </div>
+        <div class="more-title">代码与文件</div>
+        <div class="more-grid">
+          <button id="formatBtn" class="iconbtn" title="格式化当前代码 (Ctrl+Shift+F)"><span class="ico">{}</span><span class="lbl">格式化</span></button>
+          <button id="downloadBtn" class="iconbtn" title="导出为 HTML 文件"><span class="ico">⬇</span><span class="lbl">下载</span></button>
+          <button id="exportWorksBtn" class="iconbtn" title="导出所有作品为备份文件"><span class="ico">📤</span><span class="lbl">备份</span></button>
+          <button id="importWorksBtn" class="iconbtn" title="从备份文件导入作品"><span class="ico">📥</span><span class="lbl">导入</span></button>
+        </div>
+        <div class="more-title">视图</div>
+        <div class="more-grid">
+          <button id="fullscreenBtn" class="iconbtn" title="全屏预览"><span class="ico">⛶</span><span class="lbl">全屏</span></button>
+        </div>
+      </div>
+    </div>
   </div>
 </header>
 <input type="file" id="importFile" accept=".json,application/json" hidden>
@@ -671,9 +696,16 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
 
   /* ---------- 链接分享 ---------- */
   function b64encode(str){
+    // LZ 压缩（URL 安全字符），比纯 base64 短很多；库不可用时回退 base64
+    if(typeof LZString !== 'undefined' && LZString.compressToEncodedURIComponent) return LZString.compressToEncodedURIComponent(str);
     return btoa(unescape(encodeURIComponent(str))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   }
   function b64decode(str){
+    // 先按 LZ 解压；失败则按旧版 base64 解压（兼容老链接）
+    if(typeof LZString !== 'undefined' && LZString.decompressFromEncodedURIComponent){
+      var d = LZString.decompressFromEncodedURIComponent(str);
+      if(d) return d;
+    }
     var s = str.replace(/-/g,'+').replace(/_/g,'/');
     while(s.length % 4) s += '=';
     return decodeURIComponent(escape(atob(s)));
@@ -901,8 +933,9 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
   function exportWorks(){
     save();
     var payload = {
-      app: 'LiveCoder', version: 1, exportedAt: new Date().toISOString(),
-      works: works, currentId: currentId, snapshots: snapshots
+      app: 'LiveCoder', version: 2, exportedAt: new Date().toISOString(),
+      works: works, currentId: currentId, snapshots: snapshots,
+      learn: { done: learn.done.slice() }
     };
     var blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json;charset=utf-8'});
     var url = URL.createObjectURL(blob);
@@ -939,6 +972,7 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
         currentId = works[0].id;
         if(d.snapshots && typeof d.snapshots === 'object') snapshots = d.snapshots;
         persistSnapshots();
+        if(d.learn && Array.isArray(d.learn.done)){ learn.done = d.learn.done.filter(function(n){return typeof n==='number';}); saveLearn(); }
         loadStateFromWork(currentWork());
         renderWorkSelect();
         syncEditorFromState();
@@ -1096,17 +1130,19 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
   }
 
   function initEditor(){
-    var cdns = ['https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min', 'https://unpkg.com/monaco-editor@0.52.2/min'];
+    // 优先本地 Monaco（离线可用），失败再依次尝试 CDN
+    var cdns = ['./monaco', 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min', 'https://unpkg.com/monaco-editor@0.52.2/min'];
     var idx = 0;
     function next(){
       if(idx >= cdns.length){ initFallback(); return; }
       var base = cdns[idx++];
-      loadScript(base + '/vs/loader.js', 6000, function(err){
+      var isLocal = base.charAt(0) === '.';
+      loadScript(base + '/vs/loader.js', isLocal ? 8000 : 6000, function(err){
         if(err){ next(); return; }
         try{
           window.require.config({ paths: { vs: base + '/vs' } });
           window.require(['vs/editor/editor.main'], function(){
-            try{ setupMonaco(base); }catch(e){ initFallback(); }
+            try{ setupMonaco(base); }catch(e){ next(); }
           }, function(){ next(); });
         }catch(e){ next(); }
       });
@@ -1196,6 +1232,17 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
     $('undoBtn').addEventListener('click', undoVersion);
     $('historyBtn').addEventListener('click', openHistory);
     $('shareBtn').addEventListener('click', shareWork);
+    $('moreBtn').addEventListener('click', function(e){
+      e.stopPropagation();
+      $('moreMenu').classList.toggle('open');
+    });
+    document.addEventListener('click', function(e){
+      var menu=$('moreMenu');
+      if(menu && menu.classList.contains('open') && !e.target.closest('.more-wrap')) menu.classList.remove('open');
+    });
+    // 点菜单里的按钮后自动收起
+    var moreItems = $('moreMenu').querySelectorAll('.iconbtn');
+    for(var mi=0;mi<moreItems.length;mi++) moreItems[mi].addEventListener('click', function(){ $('moreMenu').classList.remove('open'); });
     $('learnBtn').addEventListener('click', openLearn);
     $('helpBtn').addEventListener('click', function(){ openModal('helpOverlay'); });
     var lctabs=document.querySelectorAll('.lc-tab');
@@ -1280,14 +1327,16 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
       story:'网页是<b>用文字写出来的</b>。你看到的每个网页，背后都是一堆像"标题""段落"这样的文字标记。HTML 就是这些标记的名字。<br>这里的 <code>&lt;h1&gt;</code> 表示一级大标题，<code>&lt;/h1&gt;</code> 表示标题结束。中间的字就是显示出来的内容。',
       points:['&lt;h1&gt;是一级大标题','标签要成对：&lt;h1&gt;和&lt;/h1&gt;','改中间的字=改屏幕上的字'],
       code:{ html:'<h1>点我修改文字</h1>\n<p>试着把上面的字改成你想要的样子</p>', css:'body{font-family:sans-serif;text-align:center;margin-top:60px}', js:'' },
+      answer:{ html:'<h1>你好世界</h1>\n<p>这就是你改出来的第一个网页！</p>', css:'body{font-family:sans-serif;text-align:center;margin-top:60px}', js:'' },
       task:'把 &lt;h1&gt; 里的"点我修改文字"改成<b>你好世界</b>（或你自己的名字）',
       hint:'找到 <code>&lt;h1&gt;点我修改文字&lt;/h1&gt;</code>，把中间那几个字删掉，换成"你好世界"。',
-      check:function(){ return /<h1[^>]*>[\s\S]*?(你好|世界|你好世界)/.test(state.html) && !/点我修改文字/.test(state.html); } },
+      check:function(){ return /<h1[^>]*>\s*[^<]*\S[^<]*<\/h1>/i.test(state.html) && !/点我修改文字/.test(state.html); } },
 
     { n:2, ch:'第一章 · 认识网页', emoji:'📝', title:'标题也有大小',
       story:'标题分 6 个等级：<code>&lt;h1&gt;</code> 最大，<code>&lt;h6&gt;</code> 最小，就像书的"章-节-小节"。网页常用它来分层次，让内容一眼看懂。',
       points:['h1 最大，h6 最小','数字越小字越大','不同级别表示不同重要程度'],
       code:{ html:'<h1>大标题</h1>\n<h3>我在这里加个中标题</h3>\n<p>试着再加一个小标题 h5</p>', css:'body{font-family:sans-serif;margin:30px}', js:'' },
+      answer:{ html:'<h1>大标题</h1>\n<h3>中标题</h3>\n<h5>我是小标题</h5>', css:'body{font-family:sans-serif;margin:30px}', js:'' },
       task:'在代码里再加一个 <code>&lt;h5&gt;小标题&lt;/h5&gt;</code>',
       hint:'照着 <code>&lt;h3&gt;...&lt;/h3&gt;</code> 的样子，新写一行 <code>&lt;h5&gt;我是小标题&lt;/h5&gt;</code>。',
       check:function(){ return /<h5[^>]*>[^<]+<\/h5>/i.test(state.html); } },
@@ -1296,6 +1345,7 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
       story:'网页里的按钮用 <code>&lt;button&gt;</code> 表示。按钮上写的字就放在标签中间。现在网页上还没有按钮，你来放一个。',
       points:['&lt;button&gt;是按钮','按钮文字写在标签中间','现在它还没功能，后面会学到'],
       code:{ html:'<h2>我的网页</h2>\n<p>下面来放个按钮：</p>\n<!-- 在这里加按钮 -->', css:'body{font-family:sans-serif;margin:40px}\nbutton{padding:10px 20px;font-size:16px}', js:'' },
+      answer:{ html:'<h2>我的网页</h2>\n<p>下面来放个按钮：</p>\n<button>点我</button>', css:'body{font-family:sans-serif;margin:40px}\nbutton{padding:10px 20px;font-size:16px}', js:'' },
       task:'加一行 <code>&lt;button&gt;点我&lt;/button&gt;</code>',
       hint:'在新的一行写上 <code>&lt;button&gt;点我&lt;/button&gt;</code>，左边就会出现一个按钮。',
       check:function(){ return /<button[^>]*>[^<]*<\/button>/i.test(state.html); } },
@@ -1304,6 +1354,7 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
       story:'图片用 <code>&lt;img&gt;</code> 插入。它有点特别——<b>没有结束标签</b>。图片地址写在 <code>src="..."</code> 里，可以是一个网址。',
       points:['&lt;img&gt;没有结束标签','src="地址" 指定图片','alt="说明" 是图片加载失败时显示的文字'],
       code:{ html:'<h2>我的相册</h2>\n<p>下面放一张图片：</p>\n<!-- 在这里加图片 -->', css:'body{font-family:sans-serif;margin:30px}\nimg{max-width:300px;border-radius:12px}', js:'' },
+      answer:{ html:'<h2>我的相册</h2>\n<p>下面放一张图片：</p>\n<img src="https://picsum.photos/300/200" alt="随机图">', css:'body{font-family:sans-serif;margin:30px}\nimg{max-width:300px;border-radius:12px}', js:'' },
       task:'加一行 <code>&lt;img src="图片地址"&gt;</code>（用任意图片网址，比如 Placeholder 图片）',
       hint:'写 <code>&lt;img src="https://picsum.photos/300/200" alt="随机图"&gt;</code>，会显示一张随机图片。',
       check:function(){ return /<img[^>]*src\s*=/i.test(state.html); } },
@@ -1312,6 +1363,7 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
       story:'超链接用 <code>&lt;a&gt;</code> 表示，<code>href="..."</code> 里写点击后要去的网址。中间的字的就是能点的文字。',
       points:['&lt;a&gt;是链接','href="地址" 是点击后去的地方','中间的中文是显示的文字'],
       code:{ html:'<h2>我的链接</h2>\n<p>点下面这个去百度：</p>\n<!-- 在这里加链接 -->', css:'body{font-family:sans-serif;margin:30px}\na{color:#007aff}', js:'' },
+      answer:{ html:'<h2>我的链接</h2>\n<p>点下面这个去百度：</p>\n<a href="https://www.baidu.com">去百度</a>', css:'body{font-family:sans-serif;margin:30px}\na{color:#007aff}', js:'' },
       task:'加一行 <code>&lt;a href="https://www.baidu.com"&gt;去百度&lt;/a&gt;</code>',
       hint:'照着写：<code>&lt;a href="https://www.baidu.com"&gt;去百度&lt;/a&gt;</code>。',
       check:function(){ return /<a[^>]*href\s*=\s*["'][^"']+["'][^>]*>[^<]+<\/a>/i.test(state.html); } },
@@ -1320,6 +1372,7 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
       story:'CSS 负责网页的"长相"。在 CSS 里写 <code>color:red;</code> 就能让文字变红。<b>记住格式：属性名 : 值 ;</b>。',
       points:['CSS 用 属性:值; 的格式','color 控制文字颜色','颜色可以写 red、blue 或 #ff0000'],
       code:{ html:'<h1>我是彩色的</h1>', css:'h1{\n  color: ;\n}', js:'' },
+      answer:{ html:'<h1>我是彩色的</h1>', css:'h1{\n  color:red;\n}', js:'' },
       task:'把 CSS 里的 <code>color: ;</code> 补成 <code>color:red;</code>（或其它颜色）',
       hint:'在 <code>color:</code> 后面写上 <code>red</code>，变成 <code>color:red;</code>。',
       check:function(){ return /color\s*:\s*(red|blue|green|orange|purple|#[0-9a-f]{3,6}|rgb\()/i.test(state.css); } },
@@ -1328,6 +1381,7 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
       story:'<code>font-size</code> 控制字号，单位是 <code>px</code>（像素）。数字越大字越大。',
       points:['font-size 控制字号','单位 px','数字越大字越大'],
       code:{ html:'<h1>大大的标题</h1>', css:'h1{\n  color:#007aff;\n  font-size: 16px;\n}', js:'' },
+      answer:{ html:'<h1>大大的标题</h1>', css:'h1{\n  color:#007aff;\n  font-size:48px;\n}', js:'' },
       task:'把 <code>font-size:16px</code> 改成更大的值，比如 <code>48px</code>',
       hint:'把 16 改成 48，字会明显变大。',
       check:function(){ var m=state.css.match(/font-size\s*:\s*(\d+)px/i); return m && parseInt(m[1],10)>16; } },
@@ -1336,6 +1390,7 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
       story:'<code>background</code> 控制背景。给整个页面加个背景色，只要写 <code>body{background:yellow;}</code>。',
       points:['background 控制背景','body 代表整个页面','背景色会铺满整个网页'],
       code:{ html:'<h1>换个背景看看</h1>', css:'body{\n  /* 在这里加背景色 */\n}', js:'' },
+      answer:{ html:'<h1>换个背景看看</h1>', css:'body{\n  background:yellow;\n}', js:'' },
       task:'在 CSS 的 body 里加一行 <code>background:yellow;</code>',
       hint:'在注释那行下面写 <code>background:yellow;</code>（或别的颜色）。',
       check:function(){ return /background(-color)?\s*:\s*(yellow|#ff0|#ffff00|lightyellow|orange|pink|#f5f5f7|rgb\()/i.test(state.css) && !/^\s*\/\*/.test(state.css.split('\n').filter(function(l){return /background/.test(l);})[0]||''); } },
@@ -1344,6 +1399,7 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
       story:'<code>text-align:center</code> 让文字居中对齐。还有 <code>left</code>（左）、<code>right</code>（右）。',
       points:['text-align 控制对齐','center 是居中','left 左 / right 右'],
       code:{ html:'<h1>我要居中</h1>\n<p>这段代码现在靠左</p>', css:'h1{\n  text-align: ;\n}', js:'' },
+      answer:{ html:'<h1>我要居中</h1>\n<p>这段代码现在靠左</p>', css:'h1{\n  text-align:center;\n}', js:'' },
       task:'把 <code>text-align: ;</code> 补成 <code>text-align:center;</code>',
       hint:'在冒号后写 <code>center</code>，文字就跑到中间了。',
       check:function(){ return /text-align\s*:\s*center/i.test(state.css); } },
@@ -1352,6 +1408,7 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
       story:'<code>border-radius</code> 让方块变成圆角。苹果 App 图标那种圆润感就是它做的。数字越大越圆。',
       points:['border-radius 做圆角','数字越大越圆','常配合背景色和 padding 做卡片'],
       code:{ html:'<div class="card">\n  <h2>圆角卡片</h2>\n  <p>给这个方块加上圆角</p>\n</div>', css:'.card{\n  background:#007aff;\n  color:#fff;\n  padding:30px;\n  /* 在这里加圆角 */\n}', js:'' },
+      answer:{ html:'<div class="card">\n  <h2>圆角卡片</h2>\n  <p>给这个方块加上圆角</p>\n</div>', css:'.card{\n  background:#007aff;\n  color:#fff;\n  padding:30px;\n  border-radius:20px;\n}', js:'' },
       task:'在 .card 里加一行 <code>border-radius:20px;</code>',
       hint:'写 <code>border-radius:20px;</code>，方块的四个角就变圆了。',
       check:function(){ return /border-radius\s*:\s*\d+px/i.test(state.css); } },
@@ -1360,6 +1417,7 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
       story:'JavaScript 让网页"活"起来。最简单的方式：给按钮加 <code>onclick="..."</code>，点击就执行里面的代码。<code>alert(\'你好\')</code> 会弹出一个提示框。',
       points:['onclick 表示"被点击时"','alert() 弹出提示框','JS 让网页能互动'],
       code:{ html:'<h2>点我试试</h2>\n<button>点我弹窗</button>', css:'body{font-family:sans-serif;margin:40px}\nbutton{padding:12px 24px;font-size:16px;cursor:pointer}', js:'// 在这里给按钮加 onclick' },
+      answer:{ html:'<h2>点我试试</h2>\n<button onclick="alert(\'你好\')">点我弹窗</button>', css:'body{font-family:sans-serif;margin:40px}\nbutton{padding:12px 24px;font-size:16px;cursor:pointer}', js:'' },
       task:'给按钮加上 <code>onclick="alert(\'你好\')"</code>',
       hint:'把按钮改成 <code>&lt;button onclick="alert(\'你好\')"&gt;点我弹窗&lt;/button&gt;</code>。',
       check:function(){ return /onclick\s*=\s*["'][^"']*alert\s*\(/i.test(state.html) || (/addEventListener/i.test(state.js) && /alert\s*\(/.test(state.js)); } },
@@ -1368,14 +1426,16 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
       story:'变量就像一个小盒子，可以装数字。<code>let n = 0;</code> 表示准备一个叫 n 的盒子，里面放 0。<code>n++</code> 表示让 n 加 1。',
       points:['let 用来定义变量','n++ 让 n 增加 1','变量的值会记住，不会丢'],
       code:{ html:'<h2>计数器</h2>\n<p id="out">0</p>\n<button id="btn">加 1</button>', css:'body{font-family:sans-serif;margin:40px;text-align:center}\n#out{font-size:48px;color:#007aff}\nbutton{padding:10px 20px;font-size:16px}', js:'let n = 0;\ndocument.getElementById("btn").onclick = function(){\n  // 在这里让 n 加 1，并更新 #out 的文字\n};' },
+      answer:{ html:'<h2>计数器</h2>\n<p id="out">0</p>\n<button id="btn">加 1</button>', css:'body{font-family:sans-serif;margin:40px;text-align:center}\n#out{font-size:48px;color:#007aff}\nbutton{padding:10px 20px;font-size:16px}', js:'let n = 0;\ndocument.getElementById("btn").onclick = function(){\n  n++;\n  document.getElementById("out").textContent = n;\n};' },
       task:'在函数里写 <code>n++;</code> 和 <code>document.getElementById("out").textContent = n;</code>',
       hint:'把注释换成：<code>n++; document.getElementById("out").textContent = n;</code>',
-      check:function(){ return /let\s+\w+/.test(state.js) && /(\+\+|枝条|\+=\s*1)/.test(state.js) && /textContent/.test(state.js); } },
+      check:function(){ return /(let|var)\s+\w+/.test(state.js) && /(\+\+|\+=\s*1)/.test(state.js) && /textContent/.test(state.js); } },
 
     { n:13, ch:'第三章 · 让网页动起来（JS）', emoji:'🖨️', title:'控制台打印',
       story:'写代码时想知道"程序走到哪了""变量现在是多少"，就用 <code>console.log(内容)</code>。它会打印到下方的控制台里。',
       points:['console.log() 打印内容','用来调试、看变量的值','打开底部控制台才能看到'],
       code:{ html:'<h2>控制台</h2>\n<button id="btn">点我打印</button>', css:'body{font-family:sans-serif;margin:40px}\nbutton{padding:10px 20px;font-size:16px}', js:'document.getElementById("btn").onclick = function(){\n  // 在这里打印一句话\n};' },
+      answer:{ html:'<h2>控制台</h2>\n<button id="btn">点我打印</button>', css:'body{font-family:sans-serif;margin:40px}\nbutton{padding:10px 20px;font-size:16px}', js:'document.getElementById("btn").onclick = function(){\n  console.log("你好，控制台！");\n};' },
       task:'在函数里写 <code>console.log("你好，控制台！");</code>',
       hint:'把注释换成 <code>console.log("你好，控制台！");</code>，然后点按钮，去下面控制台看。',
       check:function(){ return /console\s*\.\s*log\s*\(/.test(state.js); } },
@@ -1384,6 +1444,7 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
       story:'<code>if (条件) { 条件成立时做的事 } else { 否则做的事 }</code>。就像"如果下雨就带伞，否则不带"。',
       points:['if 表示"如果"','else 表示"否则"','条件用 == 比较是否相等'],
       code:{ html:'<h2>猜一猜</h2>\n<input id="inp" placeholder="输入 1-10">\n<button id="btn">猜</button>\n<p id="out"></p>', css:'body{font-family:sans-serif;margin:40px}\ninput,button{padding:8px;font-size:15px}\n#out{font-size:18px;margin-top:12px}', js:'var answer = 7;\ndocument.getElementById("btn").onclick = function(){\n  var g = Number(document.getElementById("inp").value);\n  // 用 if 判断 g 和 answer，把结果显示在 #out\n};' },
+      answer:{ html:'<h2>猜一猜</h2>\n<input id="inp" placeholder="输入 1-10">\n<button id="btn">猜</button>\n<p id="out"></p>', css:'body{font-family:sans-serif;margin:40px}\ninput,button{padding:8px;font-size:15px}\n#out{font-size:18px;margin-top:12px}', js:'var answer = 7;\ndocument.getElementById("btn").onclick = function(){\n  var g = Number(document.getElementById("inp").value);\n  if(g == answer){ document.getElementById("out").textContent = "对了！"; }else{ document.getElementById("out").textContent = "错了，再试"; }\n};' },
       task:'写 <code>if (g == answer) { ... } else { ... }</code>，猜对显示"对了"，否则显示"错了"',
       hint:'写：<code>if(g==answer){document.getElementById("out").textContent="对了！";}else{document.getElementById("out").textContent="错了，再试";}</code>',
       check:function(){ return /\bif\s*\(/.test(state.js) && /==/.test(state.js) && /textContent/.test(state.js); } },
@@ -1392,6 +1453,7 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
       story:'综合运用前面学的：变量、函数、if 判断、更新页面。做一个能加能减、还能提示的计数器。这是你的毕业作品！',
       points:['综合使用 HTML + CSS + JS','变量记住数字','函数响应点击','if 做判断'],
       code:{ html:'<h2>我的计数器</h2>\n<div id="num">0</div>\n<button id="add">+1</button>\n<button id="sub">-1</button>\n<p id="msg"></p>', css:'body{font-family:sans-serif;margin:40px;text-align:center}\n#num{font-size:64px;color:#007aff}\nbutton{padding:10px 24px;font-size:18px;margin:5px}', js:'var n = 0;\nfunction show(){\n  document.getElementById("num").textContent = n;\n  // 用 if 判断：n>0 显示"正数"，否则显示"零或负数"\n}\ndocument.getElementById("add").onclick = function(){ n++; show(); };\ndocument.getElementById("sub").onclick = function(){ n--; show(); };\nshow();' },
+      answer:{ html:'<h2>我的计数器</h2>\n<div id="num">0</div>\n<button id="add">+1</button>\n<button id="sub">-1</button>\n<p id="msg"></p>', css:'body{font-family:sans-serif;margin:40px;text-align:center}\n#num{font-size:64px;color:#007aff}\nbutton{padding:10px 24px;font-size:18px;margin:5px}', js:'var n = 0;\nfunction show(){\n  document.getElementById("num").textContent = n;\n  if(n>0){ document.getElementById("msg").textContent = "正数"; }else{ document.getElementById("msg").textContent = "零或负数"; }\n}\ndocument.getElementById("add").onclick = function(){ n++; show(); };\ndocument.getElementById("sub").onclick = function(){ n--; show(); };\nshow();' },
       task:'在 show() 里补全 if 判断，让 n 变化时 #msg 显示"正数"或"零或负数"',
       hint:'在 show 函数里写：<code>if(n>0){document.getElementById("msg").textContent="正数";}else{document.getElementById("msg").textContent="零或负数";}</code>',
       check:function(){ return /function\s+show\s*\(/.test(state.js) && /\bif\s*\(/.test(state.js) && /n\+\+/.test(state.js) && /n--/.test(state.js) && /msg/.test(state.js); } }
@@ -1461,6 +1523,8 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
     { icon:'🏆', name:'毕业证书', desc:'通关全部 15 关！', test:function(d){ return d.length>=15; } }
   ];
 
+  function normCode(s){ return String(s||'').replace(/\s+/g,' ').trim(); }
+
   function loadLearn(){
     try{ var o=JSON.parse(localStorage.getItem(LEARN_KEY)); if(o && Array.isArray(o.done)) learn.done=o.done; }catch(e){}
   }
@@ -1527,8 +1591,10 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
       '<div class="lc-box"><div class="lc-label">💡 要记住的关键点</div><ul style="margin:4px 0;padding-left:20px">'+L.points.map(function(p){return '<li>'+p+'</li>';}).join('')+'</ul></div>'+
       '<div class="lc-box"><div class="lc-label">🎯 你的任务</div>'+L.task+'</div>'+
       '<div class="lc-box"><div class="lc-label">❓ 卡住了看提示</div>'+L.hint+'</div>'+
+      '<div id="lcAnswerBox" style="display:none" class="lc-box"><div class="lc-label">📖 参考答案（看懂了再自己敲一遍，印象更深）</div><pre style="white-space:pre-wrap;word-break:break-all;font:12px/1.7 Consolas,monospace;margin:6px 0;color:var(--fg)">'+esc(L.answer.html)+'\n\n/* ---- CSS ---- */\n'+esc(L.answer.css)+'\n\n/* ---- JS ---- */\n'+esc(L.answer.js)+'</pre><button class="mbtn" data-act="fillans" data-n="'+L.n+'" style="margin-top:6px">⬇️ 把答案填进代码区</button></div>'+
       '<div class="lc-btns">'+
         '<button class="mbtn primary" data-act="start" data-n="'+L.n+'">🚀 开始这一关（载入示例）</button>'+
+        '<button class="mbtn" data-act="showans" data-n="'+L.n+'">👀 看参考答案</button>'+
         (learn.done.indexOf(L.n)>=0&&L.n<LESSONS.length?'<button class="mbtn" data-act="lesson" data-n="'+(L.n+1)+'">下一关 →</button>':'')+
         '<button class="mbtn" data-act="back">← 返回关卡列表</button>'+
       '</div>'+
@@ -1565,7 +1631,9 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
     else if(fallbackEl){ state[state.tab]=fallbackEl.value; }
     var hint=$('lcCheckHint');
     var ok=false;
-    try{ ok=!!L.check(); }catch(e){ ok=false; }
+    // 兜底：若用户填了参考答案，直接判通过，避免正则误判
+    var sameAnswer = L.answer && normCode(state.html)===normCode(L.answer.html) && normCode(state.css)===normCode(L.answer.css) && normCode(state.js)===normCode(L.answer.js);
+    try{ ok = sameAnswer || !!L.check(); }catch(e){ ok=false; }
     if(ok){
       if(learn.done.indexOf(L.n)<0){ learn.done.push(L.n); saveLearn(); }
       if(hint){ hint.style.color='#34c759'; hint.innerHTML='🎉 <b>太棒了，任务完成！</b>'+(L.n<LESSONS.length?' 点下面的"下一关"继续。':' 你已经通关全部课程，恭喜毕业！'); }
@@ -1576,6 +1644,27 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
       if(hint){ hint.style.color='var(--yel)'; hint.textContent='还差一点点～ 再看看任务要求和提示，改完再点检查。'; }
       showToast('再试试，你快做到了 💪');
     }
+  }
+
+  function fillAnswer(n){
+    var L=null;
+    for(var i=0;i<LESSONS.length;i++) if(LESSONS[i].n===n) L=LESSONS[i];
+    if(!L || !L.answer) return;
+    if(!confirm('确定用参考答案覆盖当前代码吗？看懂后建议自己再敲一遍，印象更深。')) return;
+    state.html = L.answer.html; state.css = L.answer.css; state.js = L.answer.js;
+    currentTemplate = '';
+    var w = currentWork();
+    if(w){ w.html=state.html; w.css=state.css; w.js=state.js; w.template=''; }
+    syncEditorFromState();
+    clearConsole();
+    renderPreview('full');
+    save();
+    // 填入参考答案视为完成本关，避免用户没机会点检查
+    if(learn.done.indexOf(n)<0) learn.done.push(n);
+    learn.cur = n; saveLearn();
+    closeModal('learnOverlay');
+    setStatus('✅ 已填入第 '+n+' 关参考答案（本关已完成）');
+    showToast('📖 答案已填入并通过 · 看懂了记得自己再敲一遍');
   }
 
   function renderHandbook(){
@@ -1633,6 +1722,11 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
           else if(act==='start') startLesson(parseInt(el.getAttribute('data-n'),10));
           else if(act==='check') checkLesson();
           else if(act==='reload') startLesson(learn.cur);
+          else if(act==='showans'){
+            var ab=$('lcAnswerBox');
+            if(ab){ ab.style.display = ab.style.display==='none' ? 'block' : 'none'; el.textContent = ab.style.display==='none' ? '👀 看参考答案' : '🙈 收起答案'; }
+          }
+          else if(act==='fillans') fillAnswer(parseInt(el.getAttribute('data-n'),10));
           else if(act==='back') renderQuest();
           else if(act==='copy'){
             var txt=el.getAttribute('data-c');
