@@ -15,17 +15,22 @@ body.light{--bg:#eef1f8;--panel:#ffffff;--panel2:#e8ecf6;--line:#d3d9e8;--fg:#1e
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{font:14px/1.5 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;overflow:hidden}
-.toolbar{height:46px;flex:0 0 46px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:var(--panel);border-bottom:1px solid var(--line);gap:8px}
-.brand{font-weight:700;font-size:14px;letter-spacing:.3px;white-space:nowrap}
+.toolbar{height:56px;flex:0 0 56px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;background:var(--panel);border-bottom:1px solid var(--line);gap:8px}
+.brand{font-weight:700;font-size:14px;letter-spacing:.3px;white-space:nowrap;flex:0 0 auto}
 .brand b{color:var(--acc)}
-.actions{display:flex;align-items:center;gap:4px;min-width:0}
-select{background:var(--panel2);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:5px 7px;font:inherit;font-size:12px;cursor:pointer;max-width:150px}
+.actions{display:flex;align-items:center;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.actions::-webkit-scrollbar{display:none}
+select{background:var(--panel2);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:5px 7px;font:inherit;font-size:12px;cursor:pointer;max-width:150px;flex:0 0 auto}
 select:hover{border-color:var(--acc)}
-.sep{width:1px;height:18px;background:var(--line);margin:0 4px;flex:0 0 1px}
+.sep{width:1px;height:26px;background:var(--line);margin:0 3px;flex:0 0 1px}
 .iconbtn{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;background:transparent;color:var(--dim);border:1px solid transparent;border-radius:6px;font-size:15px;cursor:pointer;transition:.15s;padding:0}
 .iconbtn:hover{background:var(--panel2);color:var(--fg);border-color:var(--line)}
 .iconbtn.primary{color:var(--acc)}
 .iconbtn.danger:hover{color:var(--red);border-color:var(--red)}
+/* 工具栏按钮：图标在上、中文在下 */
+.toolbar .iconbtn{width:auto;min-width:40px;height:48px;flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:3px 5px;font-size:inherit}
+.toolbar .iconbtn .ico{font-size:15px;line-height:1}
+.toolbar .iconbtn .lbl{font-size:10px;line-height:1;white-space:nowrap;letter-spacing:0}
 .workspace{flex:1;min-height:0;display:grid;grid-template-columns:52% 5px 48%}
 .pane{min-width:0;min-height:0;display:flex;flex-direction:column}
 .preview-pane{background:#e9ebf1}
@@ -100,25 +105,25 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
   <div class="brand">⚡ <b>LiveCoder</b></div>
   <div class="actions">
     <select id="workSelect" title="切换作品"></select>
-    <button id="newWorkBtn" class="iconbtn" title="新建作品">➕</button>
-    <button id="renameWorkBtn" class="iconbtn" title="重命名当前作品">✏️</button>
-    <button id="deleteWorkBtn" class="iconbtn danger" title="删除当前作品">🗑</button>
+    <button id="newWorkBtn" class="iconbtn" title="新建作品"><span class="ico">➕</span><span class="lbl">新建</span></button>
+    <button id="renameWorkBtn" class="iconbtn" title="重命名当前作品"><span class="ico">✏️</span><span class="lbl">重命名</span></button>
+    <button id="deleteWorkBtn" class="iconbtn danger" title="删除当前作品"><span class="ico">🗑</span><span class="lbl">删除</span></button>
     <span class="sep"></span>
     <select id="templateSelect" title="加载示例模板"></select>
     <span class="sep"></span>
-    <button id="formatBtn" class="iconbtn" title="格式化当前代码 (Ctrl+Shift+F)">{}</button>
-    <button id="runBtn" class="iconbtn primary" title="刷新预览 (Ctrl+Enter)">⟳</button>
-    <button id="downloadBtn" class="iconbtn" title="导出为 HTML 文件">⬇</button>
-    <button id="fullscreenBtn" class="iconbtn" title="全屏预览">⛶</button>
+    <button id="formatBtn" class="iconbtn" title="格式化当前代码 (Ctrl+Shift+F)"><span class="ico">{}</span><span class="lbl">格式化</span></button>
+    <button id="runBtn" class="iconbtn primary" title="刷新预览 (Ctrl+Enter)"><span class="ico">⟳</span><span class="lbl">运行</span></button>
+    <button id="downloadBtn" class="iconbtn" title="导出为 HTML 文件"><span class="ico">⬇</span><span class="lbl">下载</span></button>
+    <button id="fullscreenBtn" class="iconbtn" title="全屏预览"><span class="ico">⛶</span><span class="lbl">全屏</span></button>
     <span class="sep"></span>
-    <button id="exportWorksBtn" class="iconbtn" title="导出所有作品为备份文件">📤</button>
-    <button id="importWorksBtn" class="iconbtn" title="从备份文件导入作品">📥</button>
-    <button id="undoBtn" class="iconbtn" title="回退到上一个版本">⏪</button>
-    <button id="historyBtn" class="iconbtn" title="查看版本历史">🕐</button>
-    <button id="shareBtn" class="iconbtn primary" title="复制作品分享链接">🔗</button>
-    <button id="helpBtn" class="iconbtn" title="新手帮助">❓</button>
-    <button id="resetBtn" class="iconbtn" title="重置当前示例代码">↺</button>
-    <button id="mobileViewBtn" class="iconbtn mobile-only" title="切换编辑/预览">📱</button>
+    <button id="exportWorksBtn" class="iconbtn" title="导出所有作品为备份文件"><span class="ico">📤</span><span class="lbl">备份</span></button>
+    <button id="importWorksBtn" class="iconbtn" title="从备份文件导入作品"><span class="ico">📥</span><span class="lbl">导入</span></button>
+    <button id="undoBtn" class="iconbtn" title="回退到上一个版本"><span class="ico">⏪</span><span class="lbl">回退</span></button>
+    <button id="historyBtn" class="iconbtn" title="查看版本历史"><span class="ico">🕐</span><span class="lbl">历史</span></button>
+    <button id="shareBtn" class="iconbtn primary" title="复制作品分享链接"><span class="ico">🔗</span><span class="lbl">分享</span></button>
+    <button id="helpBtn" class="iconbtn" title="新手帮助"><span class="ico">❓</span><span class="lbl">帮助</span></button>
+    <button id="resetBtn" class="iconbtn" title="重置当前示例代码"><span class="ico">↺</span><span class="lbl">重置</span></button>
+    <button id="mobileViewBtn" class="iconbtn mobile-only" title="切换编辑/预览"><span class="ico">📱</span><span class="lbl">视图</span></button>
   </div>
 </header>
 <input type="file" id="importFile" accept=".json,application/json" hidden>
@@ -1119,7 +1124,8 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
       mobileView = mobileView === 'preview' ? 'edit' : 'preview';
       document.body.classList.toggle('view-preview', mobileView === 'preview');
       document.body.classList.toggle('view-edit', mobileView === 'edit');
-      this.textContent = mobileView === 'preview' ? '✏️' : '👁';
+      var ico = this.querySelector('.ico'); if(ico) ico.textContent = mobileView === 'preview' ? '✏️' : '👁';
+      var lbl = this.querySelector('.lbl'); if(lbl) lbl.textContent = mobileView === 'preview' ? '编辑' : '预览';
       if(mobileView === 'edit' && monacoReady) editor.layout();
       if(mobileView === 'preview') renderPreview('full');
       setStatus(mobileView === 'preview' ? '预览视图' : '编辑视图');
