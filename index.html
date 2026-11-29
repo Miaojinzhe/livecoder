@@ -92,7 +92,65 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
 .hist-item .mbtn{padding:4px 10px;font-size:11px}
 .toast{position:fixed;bottom:52px;left:50%;transform:translateX(-50%) translateY(16px);background:rgba(28,28,30,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;padding:10px 20px;border-radius:22px;font-size:12px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;z-index:60;box-shadow:var(--shadow);max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* ---------- 编程学习中心 ---------- */
+.modal.lc-modal{max-width:940px;border-radius:20px}
+.lc-tabs{display:flex;gap:4px;padding:10px 16px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.lc-tab{background:none;border:0;border-bottom:2px solid transparent;color:var(--dim);padding:8px 14px;font:inherit;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;transition:.15s}
+.lc-tab.active{color:var(--acc);border-bottom-color:var(--acc)}
+.lc-tab:hover{color:var(--fg)}
+.lc-body{padding:16px 20px;max-height:70vh;overflow:auto}
+/* 闯关 */
+.lc-progress{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:12px;color:var(--dim)}
+.lc-progress-bar{flex:1;height:8px;background:var(--panel2);border-radius:4px;overflow:hidden}
+.lc-progress-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),#5ac8fa);border-radius:4px;transition:width .4s}
+.lc-chapter{font-size:11px;color:var(--acc);font-weight:600;letter-spacing:.5px;margin:16px 0 8px;text-transform:uppercase}
+.lc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.lc-card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;transition:.18s;background:var(--panel);position:relative;text-align:left;color:var(--fg);font:inherit}
+.lc-card:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.lc-card.done{background:linear-gradient(135deg,rgba(52,199,89,.10),transparent);border-color:rgba(52,199,89,.4)}
+.lc-card.locked{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.lc-card .lc-num{font-size:11px;color:var(--dim)}
+.lc-card .lc-t{font-size:14px;font-weight:600;margin:4px 0}
+.lc-card .lc-d{font-size:11px;color:var(--dim);line-height:1.5}
+.lc-card .lc-badge{position:absolute;top:10px;right:10px;font-size:15px}
+/* 关卡详情 */
+.lc-detail{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--panel2)}
+.lc-detail h3{margin:0 0 6px;font-size:17px;color:var(--fg)}
+.lc-detail .lc-story{font-size:13px;line-height:1.9;color:var(--fg);opacity:.9;margin:10px 0}
+.lc-detail .lc-story b{color:var(--acc)}
+.lc-box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;font-size:13px;line-height:1.8}
+.lc-box .lc-label{font-size:11px;color:var(--acc);font-weight:600;margin-bottom:4px}
+.lc-box code{background:var(--panel2);padding:1px 6px;border-radius:5px;font:12px Consolas,monospace;color:var(--yel)}
+.lc-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.lc-btns .mbtn{font-size:12px;padding:9px 15px}
+.lc-hint{font-size:12px;color:var(--yel);margin-top:10px;min-height:18px}
+/* 手册 */
+.lc-hand-group{margin-bottom:18px}
+.lc-hand-group h3{font-size:14px;color:var(--acc);margin:0 0 8px}
+.lc-hand-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.lc-hand-item{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel);cursor:pointer;transition:.15s}
+.lc-hand-item:hover{border-color:var(--acc)}
+.lc-hand-item .lc-hn{font-size:12px;font-weight:600;color:var(--fg)}
+.lc-hand-item .lc-hc{font:11px Consolas,monospace;color:var(--dim);margin-top:4px;word-break:break-all}
+/* 词典 */
+.lc-search{width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--fg);font:inherit;font-size:13px;margin-bottom:14px}
+.lc-dict-item{border-bottom:1px solid var(--line);padding:12px 4px}
+.lc-dict-item .lc-term{font-weight:600;font-size:14px;color:var(--acc)}
+.lc-dict-item .lc-mean{font-size:13px;line-height:1.7;color:var(--fg);opacity:.9;margin-top:4px}
+.lc-dict-item .lc-ex{font:11px Consolas,monospace;color:var(--dim);margin-top:4px}
+/* 成就 */
+.lc-badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.lc-badge{border:1px solid var(--line);border-radius:14px;padding:18px 12px;text-align:center;background:var(--panel);opacity:.45;transition:.2s}
+.lc-badge.got{opacity:1;background:linear-gradient(150deg,rgba(255,214,10,.14),rgba(52,199,89,.12));border-color:rgba(255,214,10,.5)}
+.lc-badge .lc-bg{font-size:34px;line-height:1}
+.lc-badge .lc-bn{font-size:13px;font-weight:600;margin:8px 0 4px}
+.lc-badge .lc-bd{font-size:11px;color:var(--dim);line-height:1.5}
 @media(max-width:820px){
+  .lc-body{padding:12px 14px;max-height:74vh}
+  .lc-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+  .lc-card{padding:10px}
+  .modal.lc-modal{border-radius:16px}
+
   .workspace{grid-template-columns:1fr;grid-template-rows:45% 5px 1fr}
   .divider{cursor:row-resize}.divider::after{width:24px;height:2px}
   .actions{gap:1px;overflow-x:auto;scrollbar-width:none}.actions::-webkit-scrollbar{display:none}
@@ -126,6 +184,7 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
     <button id="undoBtn" class="iconbtn" title="回退到上一个版本"><span class="ico">⏪</span><span class="lbl">回退</span></button>
     <button id="historyBtn" class="iconbtn" title="查看版本历史"><span class="ico">🕐</span><span class="lbl">历史</span></button>
     <button id="shareBtn" class="iconbtn primary" title="复制作品分享链接"><span class="ico">🔗</span><span class="lbl">分享</span></button>
+    <button id="learnBtn" class="iconbtn primary" title="零基础学编程"><span class="ico">🎓</span><span class="lbl">学习</span></button>
     <button id="helpBtn" class="iconbtn" title="新手帮助"><span class="ico">❓</span><span class="lbl">帮助</span></button>
     <button id="resetBtn" class="iconbtn" title="重置当前示例代码"><span class="ico">↺</span><span class="lbl">重置</span></button>
     <button id="mobileViewBtn" class="iconbtn mobile-only" title="切换编辑/预览"><span class="ico">📱</span><span class="lbl">视图</span></button>
@@ -173,11 +232,26 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
   <div class="console-body" id="consoleBody"><div class="empty">console.log 输出和报错会显示在这里</div></div>
 </footer>
 
+<div class="overlay" id="learnOverlay">
+  <div class="modal lc-modal">
+    <h2>🎓 编程学习中心 <button class="modal-x" data-close="learnOverlay">✕</button></h2>
+    <div class="lc-tabs">
+      <button class="lc-tab active" data-lctab="quest">🧭 闯关学习</button>
+      <button class="lc-tab" data-lctab="handbook">📖 速查手册</button>
+      <button class="lc-tab" data-lctab="dict">🔤 大白话词典</button>
+      <button class="lc-tab" data-lctab="badges">🏅 我的成就</button>
+    </div>
+    <div class="lc-body" id="lcBody"></div>
+  </div>
+</div>
+
 <div class="overlay" id="helpOverlay">
   <div class="modal">
     <h2>❓ 30 秒上手 <button class="modal-x" data-close="helpOverlay">✕</button></h2>
     <div class="modal-body">
-      <h3>① 这是什么</h3>
+      <h3>① 零基础？先去学习中心 🎓</h3>
+      <p>完全没学过编程？点顶上的 <code>🎓 学习</code> 按钮，里面有<b>15 关互动教程</b>，从"你好世界"一路学到做出自己的作品，边学边改，进度自动保存。</p>
+      <h3>② 这是什么</h3>
       <p>左边是<b>预览</b>，右边是<b>代码</b>。你在右边改动，左边立刻看到效果——这就是"实时可视化编程"。</p>
       <h3>② 怎么玩</h3>
       <ol>
@@ -1122,7 +1196,12 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
     $('undoBtn').addEventListener('click', undoVersion);
     $('historyBtn').addEventListener('click', openHistory);
     $('shareBtn').addEventListener('click', shareWork);
+    $('learnBtn').addEventListener('click', openLearn);
     $('helpBtn').addEventListener('click', function(){ openModal('helpOverlay'); });
+    var lctabs=document.querySelectorAll('.lc-tab');
+    for(var lt=0;lt<lctabs.length;lt++){
+      lctabs[lt].addEventListener('click', function(){ switchLcTab(this.getAttribute('data-lctab')); });
+    }
     $('clearBtn').addEventListener('click', clearConsole);
     $('resetBtn').addEventListener('click', resetCurrentTemplate);
     $('mobileViewBtn').addEventListener('click', function(){
@@ -1191,6 +1270,391 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
 
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+
+  /* ---------- 编程学习中心 ---------- */
+  var LEARN_KEY = 'livecoder.learn.v1';
+  var learn = { done:[], cur:null, tab:'quest' };
+
+  var LESSONS = [
+    { n:1, ch:'第一章 · 认识网页', emoji:'👋', title:'你好，网页！',
+      story:'网页是<b>用文字写出来的</b>。你看到的每个网页，背后都是一堆像"标题""段落"这样的文字标记。HTML 就是这些标记的名字。<br>这里的 <code>&lt;h1&gt;</code> 表示一级大标题，<code>&lt;/h1&gt;</code> 表示标题结束。中间的字就是显示出来的内容。',
+      points:['&lt;h1&gt;是一级大标题','标签要成对：&lt;h1&gt;和&lt;/h1&gt;','改中间的字=改屏幕上的字'],
+      code:{ html:'<h1>点我修改文字</h1>\n<p>试着把上面的字改成你想要的样子</p>', css:'body{font-family:sans-serif;text-align:center;margin-top:60px}', js:'' },
+      task:'把 &lt;h1&gt; 里的"点我修改文字"改成<b>你好世界</b>（或你自己的名字）',
+      hint:'找到 <code>&lt;h1&gt;点我修改文字&lt;/h1&gt;</code>，把中间那几个字删掉，换成"你好世界"。',
+      check:function(){ return /<h1[^>]*>[\s\S]*?(你好|世界|你好世界)/.test(state.html) && !/点我修改文字/.test(state.html); } },
+
+    { n:2, ch:'第一章 · 认识网页', emoji:'📝', title:'标题也有大小',
+      story:'标题分 6 个等级：<code>&lt;h1&gt;</code> 最大，<code>&lt;h6&gt;</code> 最小，就像书的"章-节-小节"。网页常用它来分层次，让内容一眼看懂。',
+      points:['h1 最大，h6 最小','数字越小字越大','不同级别表示不同重要程度'],
+      code:{ html:'<h1>大标题</h1>\n<h3>我在这里加个中标题</h3>\n<p>试着再加一个小标题 h5</p>', css:'body{font-family:sans-serif;margin:30px}', js:'' },
+      task:'在代码里再加一个 <code>&lt;h5&gt;小标题&lt;/h5&gt;</code>',
+      hint:'照着 <code>&lt;h3&gt;...&lt;/h3&gt;</code> 的样子，新写一行 <code>&lt;h5&gt;我是小标题&lt;/h5&gt;</code>。',
+      check:function(){ return /<h5[^>]*>[^<]+<\/h5>/i.test(state.html); } },
+
+    { n:3, ch:'第一章 · 认识网页', emoji:'🔘', title:'放一个按钮',
+      story:'网页里的按钮用 <code>&lt;button&gt;</code> 表示。按钮上写的字就放在标签中间。现在网页上还没有按钮，你来放一个。',
+      points:['&lt;button&gt;是按钮','按钮文字写在标签中间','现在它还没功能，后面会学到'],
+      code:{ html:'<h2>我的网页</h2>\n<p>下面来放个按钮：</p>\n<!-- 在这里加按钮 -->', css:'body{font-family:sans-serif;margin:40px}\nbutton{padding:10px 20px;font-size:16px}', js:'' },
+      task:'加一行 <code>&lt;button&gt;点我&lt;/button&gt;</code>',
+      hint:'在新的一行写上 <code>&lt;button&gt;点我&lt;/button&gt;</code>，左边就会出现一个按钮。',
+      check:function(){ return /<button[^>]*>[^<]*<\/button>/i.test(state.html); } },
+
+    { n:4, ch:'第一章 · 认识网页', emoji:'🖼️', title:'插入一张图片',
+      story:'图片用 <code>&lt;img&gt;</code> 插入。它有点特别——<b>没有结束标签</b>。图片地址写在 <code>src="..."</code> 里，可以是一个网址。',
+      points:['&lt;img&gt;没有结束标签','src="地址" 指定图片','alt="说明" 是图片加载失败时显示的文字'],
+      code:{ html:'<h2>我的相册</h2>\n<p>下面放一张图片：</p>\n<!-- 在这里加图片 -->', css:'body{font-family:sans-serif;margin:30px}\nimg{max-width:300px;border-radius:12px}', js:'' },
+      task:'加一行 <code>&lt;img src="图片地址"&gt;</code>（用任意图片网址，比如 Placeholder 图片）',
+      hint:'写 <code>&lt;img src="https://picsum.photos/300/200" alt="随机图"&gt;</code>，会显示一张随机图片。',
+      check:function(){ return /<img[^>]*src\s*=/i.test(state.html); } },
+
+    { n:5, ch:'第一章 · 认识网页', emoji:'🔗', title:'做个超链接',
+      story:'超链接用 <code>&lt;a&gt;</code> 表示，<code>href="..."</code> 里写点击后要去的网址。中间的字的就是能点的文字。',
+      points:['&lt;a&gt;是链接','href="地址" 是点击后去的地方','中间的中文是显示的文字'],
+      code:{ html:'<h2>我的链接</h2>\n<p>点下面这个去百度：</p>\n<!-- 在这里加链接 -->', css:'body{font-family:sans-serif;margin:30px}\na{color:#007aff}', js:'' },
+      task:'加一行 <code>&lt;a href="https://www.baidu.com"&gt;去百度&lt;/a&gt;</code>',
+      hint:'照着写：<code>&lt;a href="https://www.baidu.com"&gt;去百度&lt;/a&gt;</code>。',
+      check:function(){ return /<a[^>]*href\s*=\s*["'][^"']+["'][^>]*>[^<]+<\/a>/i.test(state.html); } },
+
+    { n:6, ch:'第二章 · 美化网页（CSS）', emoji:'🎨', title:'给文字上色',
+      story:'CSS 负责网页的"长相"。在 CSS 里写 <code>color:red;</code> 就能让文字变红。<b>记住格式：属性名 : 值 ;</b>。',
+      points:['CSS 用 属性:值; 的格式','color 控制文字颜色','颜色可以写 red、blue 或 #ff0000'],
+      code:{ html:'<h1>我是彩色的</h1>', css:'h1{\n  color: ;\n}', js:'' },
+      task:'把 CSS 里的 <code>color: ;</code> 补成 <code>color:red;</code>（或其它颜色）',
+      hint:'在 <code>color:</code> 后面写上 <code>red</code>，变成 <code>color:red;</code>。',
+      check:function(){ return /color\s*:\s*(red|blue|green|orange|purple|#[0-9a-f]{3,6}|rgb\()/i.test(state.css); } },
+
+    { n:7, ch:'第二章 · 美化网页（CSS）', emoji:'🔠', title:'字要大一点',
+      story:'<code>font-size</code> 控制字号，单位是 <code>px</code>（像素）。数字越大字越大。',
+      points:['font-size 控制字号','单位 px','数字越大字越大'],
+      code:{ html:'<h1>大大的标题</h1>', css:'h1{\n  color:#007aff;\n  font-size: 16px;\n}', js:'' },
+      task:'把 <code>font-size:16px</code> 改成更大的值，比如 <code>48px</code>',
+      hint:'把 16 改成 48，字会明显变大。',
+      check:function(){ var m=state.css.match(/font-size\s*:\s*(\d+)px/i); return m && parseInt(m[1],10)>16; } },
+
+    { n:8, ch:'第二章 · 美化网页（CSS）', emoji:'🌈', title:'换背景颜色',
+      story:'<code>background</code> 控制背景。给整个页面加个背景色，只要写 <code>body{background:yellow;}</code>。',
+      points:['background 控制背景','body 代表整个页面','背景色会铺满整个网页'],
+      code:{ html:'<h1>换个背景看看</h1>', css:'body{\n  /* 在这里加背景色 */\n}', js:'' },
+      task:'在 CSS 的 body 里加一行 <code>background:yellow;</code>',
+      hint:'在注释那行下面写 <code>background:yellow;</code>（或别的颜色）。',
+      check:function(){ return /background(-color)?\s*:\s*(yellow|#ff0|#ffff00|lightyellow|orange|pink|#f5f5f7|rgb\()/i.test(state.css) && !/^\s*\/\*/.test(state.css.split('\n').filter(function(l){return /background/.test(l);})[0]||''); } },
+
+    { n:9, ch:'第二章 · 美化网页（CSS）', emoji:'↔️', title:'文字居中',
+      story:'<code>text-align:center</code> 让文字居中对齐。还有 <code>left</code>（左）、<code>right</code>（右）。',
+      points:['text-align 控制对齐','center 是居中','left 左 / right 右'],
+      code:{ html:'<h1>我要居中</h1>\n<p>这段代码现在靠左</p>', css:'h1{\n  text-align: ;\n}', js:'' },
+      task:'把 <code>text-align: ;</code> 补成 <code>text-align:center;</code>',
+      hint:'在冒号后写 <code>center</code>，文字就跑到中间了。',
+      check:function(){ return /text-align\s*:\s*center/i.test(state.css); } },
+
+    { n:10, ch:'第二章 · 美化网页（CSS）', emoji:'🟦', title:'做个圆角卡片',
+      story:'<code>border-radius</code> 让方块变成圆角。苹果 App 图标那种圆润感就是它做的。数字越大越圆。',
+      points:['border-radius 做圆角','数字越大越圆','常配合背景色和 padding 做卡片'],
+      code:{ html:'<div class="card">\n  <h2>圆角卡片</h2>\n  <p>给这个方块加上圆角</p>\n</div>', css:'.card{\n  background:#007aff;\n  color:#fff;\n  padding:30px;\n  /* 在这里加圆角 */\n}', js:'' },
+      task:'在 .card 里加一行 <code>border-radius:20px;</code>',
+      hint:'写 <code>border-radius:20px;</code>，方块的四个角就变圆了。',
+      check:function(){ return /border-radius\s*:\s*\d+px/i.test(state.css); } },
+
+    { n:11, ch:'第三章 · 让网页动起来（JS）', emoji:'💥', title:'点击有反应',
+      story:'JavaScript 让网页"活"起来。最简单的方式：给按钮加 <code>onclick="..."</code>，点击就执行里面的代码。<code>alert(\'你好\')</code> 会弹出一个提示框。',
+      points:['onclick 表示"被点击时"','alert() 弹出提示框','JS 让网页能互动'],
+      code:{ html:'<h2>点我试试</h2>\n<button>点我弹窗</button>', css:'body{font-family:sans-serif;margin:40px}\nbutton{padding:12px 24px;font-size:16px;cursor:pointer}', js:'// 在这里给按钮加 onclick' },
+      task:'给按钮加上 <code>onclick="alert(\'你好\')"</code>',
+      hint:'把按钮改成 <code>&lt;button onclick="alert(\'你好\')"&gt;点我弹窗&lt;/button&gt;</code>。',
+      check:function(){ return /onclick\s*=\s*["'][^"']*alert\s*\(/i.test(state.html) || (/addEventListener/i.test(state.js) && /alert\s*\(/.test(state.js)); } },
+
+    { n:12, ch:'第三章 · 让网页动起来（JS）', emoji:'🔢', title:'会数数的变量',
+      story:'变量就像一个小盒子，可以装数字。<code>let n = 0;</code> 表示准备一个叫 n 的盒子，里面放 0。<code>n++</code> 表示让 n 加 1。',
+      points:['let 用来定义变量','n++ 让 n 增加 1','变量的值会记住，不会丢'],
+      code:{ html:'<h2>计数器</h2>\n<p id="out">0</p>\n<button id="btn">加 1</button>', css:'body{font-family:sans-serif;margin:40px;text-align:center}\n#out{font-size:48px;color:#007aff}\nbutton{padding:10px 20px;font-size:16px}', js:'let n = 0;\ndocument.getElementById("btn").onclick = function(){\n  // 在这里让 n 加 1，并更新 #out 的文字\n};' },
+      task:'在函数里写 <code>n++;</code> 和 <code>document.getElementById("out").textContent = n;</code>',
+      hint:'把注释换成：<code>n++; document.getElementById("out").textContent = n;</code>',
+      check:function(){ return /let\s+\w+/.test(state.js) && /(\+\+|枝条|\+=\s*1)/.test(state.js) && /textContent/.test(state.js); } },
+
+    { n:13, ch:'第三章 · 让网页动起来（JS）', emoji:'🖨️', title:'控制台打印',
+      story:'写代码时想知道"程序走到哪了""变量现在是多少"，就用 <code>console.log(内容)</code>。它会打印到下方的控制台里。',
+      points:['console.log() 打印内容','用来调试、看变量的值','打开底部控制台才能看到'],
+      code:{ html:'<h2>控制台</h2>\n<button id="btn">点我打印</button>', css:'body{font-family:sans-serif;margin:40px}\nbutton{padding:10px 20px;font-size:16px}', js:'document.getElementById("btn").onclick = function(){\n  // 在这里打印一句话\n};' },
+      task:'在函数里写 <code>console.log("你好，控制台！");</code>',
+      hint:'把注释换成 <code>console.log("你好，控制台！");</code>，然后点按钮，去下面控制台看。',
+      check:function(){ return /console\s*\.\s*log\s*\(/.test(state.js); } },
+
+    { n:14, ch:'第三章 · 让网页动起来（JS）', emoji:'🤔', title:'会判断的 if',
+      story:'<code>if (条件) { 条件成立时做的事 } else { 否则做的事 }</code>。就像"如果下雨就带伞，否则不带"。',
+      points:['if 表示"如果"','else 表示"否则"','条件用 == 比较是否相等'],
+      code:{ html:'<h2>猜一猜</h2>\n<input id="inp" placeholder="输入 1-10">\n<button id="btn">猜</button>\n<p id="out"></p>', css:'body{font-family:sans-serif;margin:40px}\ninput,button{padding:8px;font-size:15px}\n#out{font-size:18px;margin-top:12px}', js:'var answer = 7;\ndocument.getElementById("btn").onclick = function(){\n  var g = Number(document.getElementById("inp").value);\n  // 用 if 判断 g 和 answer，把结果显示在 #out\n};' },
+      task:'写 <code>if (g == answer) { ... } else { ... }</code>，猜对显示"对了"，否则显示"错了"',
+      hint:'写：<code>if(g==answer){document.getElementById("out").textContent="对了！";}else{document.getElementById("out").textContent="错了，再试";}</code>',
+      check:function(){ return /\bif\s*\(/.test(state.js) && /==/.test(state.js) && /textContent/.test(state.js); } },
+
+    { n:15, ch:'第三章 · 让网页动起来（JS）', emoji:'🏆', title:'毕业作品：计数器',
+      story:'综合运用前面学的：变量、函数、if 判断、更新页面。做一个能加能减、还能提示的计数器。这是你的毕业作品！',
+      points:['综合使用 HTML + CSS + JS','变量记住数字','函数响应点击','if 做判断'],
+      code:{ html:'<h2>我的计数器</h2>\n<div id="num">0</div>\n<button id="add">+1</button>\n<button id="sub">-1</button>\n<p id="msg"></p>', css:'body{font-family:sans-serif;margin:40px;text-align:center}\n#num{font-size:64px;color:#007aff}\nbutton{padding:10px 24px;font-size:18px;margin:5px}', js:'var n = 0;\nfunction show(){\n  document.getElementById("num").textContent = n;\n  // 用 if 判断：n>0 显示"正数"，否则显示"零或负数"\n}\ndocument.getElementById("add").onclick = function(){ n++; show(); };\ndocument.getElementById("sub").onclick = function(){ n--; show(); };\nshow();' },
+      task:'在 show() 里补全 if 判断，让 n 变化时 #msg 显示"正数"或"零或负数"',
+      hint:'在 show 函数里写：<code>if(n>0){document.getElementById("msg").textContent="正数";}else{document.getElementById("msg").textContent="零或负数";}</code>',
+      check:function(){ return /function\s+show\s*\(/.test(state.js) && /\bif\s*\(/.test(state.js) && /n\+\+/.test(state.js) && /n--/.test(state.js) && /msg/.test(state.js); } }
+  ];
+
+  var HANDBOOK = [
+    { g:'HTML · 页面骨架', items:[
+      { n:'标题', c:'<h1>大标题</h1> ~ <h6>小标题</h6>' },
+      { n:'段落', c:'<p>一段文字</p>' },
+      { n:'换行', c:'<br>' },
+      { n:'加粗 / 斜体', c:'<b>粗</b> <i>斜</i>' },
+      { n:'链接', c:'<a href="网址">点我</a>' },
+      { n:'图片', c:'<img src="图片地址" alt="说明">' },
+      { n:'按钮', c:'<button>点我</button>' },
+      { n:'输入框', c:'<input placeholder="提示文字">' },
+      { n:'列表', c:'<ul><li>项目</li></ul>' },
+      { n:'盒子', c:'<div>内容</div>' }
+    ]},
+    { g:'CSS · 美化外观', items:[
+      { n:'文字颜色', c:'color:red;' },
+      { n:'字号', c:'font-size:20px;' },
+      { n:'背景色', c:'background:yellow;' },
+      { n:'居中', c:'text-align:center;' },
+      { n:'圆角', c:'border-radius:12px;' },
+      { n:'内边距', c:'padding:20px;' },
+      { n:'外边距', c:'margin:20px;' },
+      { n:'边框', c:'border:2px solid #333;' },
+      { n:'阴影', c:'box-shadow:0 4px 12px #0003;' },
+      { n:'隐藏元素', c:'display:none;' }
+    ]},
+    { g:'JS · 交互逻辑', items:[
+      { n:'打印调试', c:'console.log("内容");' },
+      { n:'定义变量', c:'let n = 0;' },
+      { n:'弹窗', c:'alert("你好");' },
+      { n:'找元素', c:'document.getElementById("id")' },
+      { n:'改文字', c:'元素.textContent = "新文字";' },
+      { n:'点击响应', c:'btn.onclick = function(){ }' },
+      { n:'条件判断', c:'if(x>0){ }else{ }' },
+      { n:'循环', c:'for(let i=0;i<5;i++){ }' },
+      { n:'定义函数', c:'function hi(){ }' },
+      { n:'随机数', c:'Math.random()' }
+    ]}
+  ];
+
+  var DICT = [
+    { t:'HTML', m:'网页的"骨架"。负责哪里是标题、哪里是段落、哪里放图片。就像房子的墙和房间。', e:'<h1>标题</h1>' },
+    { t:'CSS', m:'网页的"装修"。负责颜色、大小、位置。就像给房子刷墙、摆家具。', e:'color:red;' },
+    { t:'JavaScript / JS', m:'网页的"大脑"。负责交互和逻辑，比如点击按钮有反应。就像房子的水电和智能家居。', e:'btn.onclick=...' },
+    { t:'标签', m:'HTML 里的 <xxx> 叫标签，一般成对出现，告诉浏览器这段内容是什么。', e:'<p>文字</p>' },
+    { t:'变量', m:'一个装东西的"盒子"，给它起个名字，里面可以放数字、文字，之后能改。', e:'let n = 0;' },
+    { t:'函数', m:'一段能重复使用的代码，起个名字，需要时"叫它一声"就执行。', e:'function hi(){ }' },
+    { t:'参数', m:'调用函数时传给它的"原料"，放在括号里。', e:'alert("你好") 里的"你好"' },
+    { t:'if / else', m:'"如果…否则…"。条件成立做 A，不成立做 B。', e:'if(n>0){…}else{…}' },
+    { t:'console.log', m:'把信息打印到控制台，用来检查程序有没有按你想的运行。', e:'console.log(n);' },
+    { t:'id', m:'给元素起的"身份证号"，JS 靠它准确找到某个元素。', e:'<div id="app">' },
+    { t:'src / href', m:'src 是图片、视频的"地址"；href 是链接点击后去的"网址"。', e:'<img src="...">' },
+    { t:'px', m:'像素，网页里最常用的长度单位。屏幕上的一个小点就是 1px。', e:'font-size:16px;' },
+    { t:'调试', m:'找代码错误、看程序运行状态的过程。控制台是你最好的调试工具。', e:'看报错提示' },
+    { t:'bug', m:'程序里的错误或毛病。修 bug 就是改掉这些毛病。', e:'控制台报错了 = 有 bug' }
+  ];
+
+  var BADGES = [
+    { icon:'🌱', name:'初出茅庐', desc:'完成第 1 关', test:function(d){ return d.indexOf(1)>=0; } },
+    { icon:'📚', name:'标签达人', desc:'完成前 5 关（HTML 篇）', test:function(d){ return [1,2,3,4,5].every(function(n){return d.indexOf(n)>=0;}); } },
+    { icon:'🎨', name:'美化大师', desc:'完成 6-10 关（CSS 篇）', test:function(d){ return [6,7,8,9,10].every(function(n){return d.indexOf(n)>=0;}); } },
+    { icon:'⚡', name:'脚本新手', desc:'完成 11-14 关（JS 篇）', test:function(d){ return [11,12,13,14].every(function(n){return d.indexOf(n)>=0;}); } },
+    { icon:'🏆', name:'毕业证书', desc:'通关全部 15 关！', test:function(d){ return d.length>=15; } }
+  ];
+
+  function loadLearn(){
+    try{ var o=JSON.parse(localStorage.getItem(LEARN_KEY)); if(o && Array.isArray(o.done)) learn.done=o.done; }catch(e){}
+  }
+  function saveLearn(){
+    try{ localStorage.setItem(LEARN_KEY, JSON.stringify({done:learn.done})); }catch(e){}
+  }
+  function unlocked(n){ return n===1 || learn.done.indexOf(n-1)>=0; }
+
+  function openLearn(){
+    loadLearn();
+    renderLearn();
+    openModal('learnOverlay');
+  }
+  function switchLcTab(tab){
+    learn.tab = tab;
+    var ts=document.querySelectorAll('.lc-tab');
+    for(var i=0;i<ts.length;i++) ts[i].classList.toggle('active', ts[i].getAttribute('data-lctab')===tab);
+    renderLearn();
+  }
+  function renderLearn(){
+    if(learn.tab==='quest') renderQuest();
+    else if(learn.tab==='handbook') renderHandbook();
+    else if(learn.tab==='dict') renderDict();
+    else if(learn.tab==='badges') renderBadges();
+  }
+
+  function renderQuest(){
+    var box=$('lcBody');
+    var pct=Math.round(learn.done.length/LESSONS.length*100);
+    var html='<div class="lc-progress"><span>学习进度</span><div class="lc-progress-bar"><i style="width:'+pct+'%"></i></div><span>'+learn.done.length+' / '+LESSONS.length+' 关</span></div>';
+    // 正在进行的关卡
+    if(learn.cur){
+      var cur=null;
+      for(var z=0;z<LESSONS.length;z++) if(LESSONS[z].n===learn.cur) cur=LESSONS[z];
+      if(cur && learn.done.indexOf(cur.n)<0){
+        html+='<div class="lc-detail" style="margin-bottom:14px;border-color:var(--acc)"><h3>🎯 正在进行：第 '+cur.n+' 关 · '+esc(cur.title)+'</h3><p class="lc-story">'+cur.task+'</p><div class="lc-btns"><button class="mbtn primary" data-act="check">✅ 检查任务</button><button class="mbtn" data-act="reload">🔄 重新载入本关</button></div><div class="lc-hint" id="lcCheckHint"></div></div>';
+      }
+    }
+    var lastCh='';
+    LESSONS.forEach(function(L){
+      if(L.ch!==lastCh){ html+='<div class="lc-chapter">'+L.ch+'</div>'; lastCh=L.ch; }
+      var done=learn.done.indexOf(L.n)>=0, lock=!unlocked(L.n);
+      var cls='lc-card'+(done?' done':'')+(lock?' locked':'');
+      var badge=done?'✅':(lock?'🔒':'');
+      html+='<button class="'+cls+'" data-act="lesson" data-n="'+L.n+'"'+(lock?' disabled':'')+'>'+
+        '<span class="lc-badge">'+badge+'</span>'+
+        '<span class="lc-num">第 '+L.n+' 关</span>'+
+        '<div class="lc-t">'+L.emoji+' '+esc(L.title)+'</div>'+
+        '<div class="lc-d">'+L.points[0]+'</div></button>';
+    });
+    box.innerHTML=html;
+    bindLcActions();
+  }
+
+  function renderLesson(n){
+    var L=null;
+    for(var i=0;i<LESSONS.length;i++) if(LESSONS[i].n===n) L=LESSONS[i];
+    if(!L) return;
+    var box=$('lcBody');
+    var html='<div class="lc-detail">'+
+      '<div style="font-size:11px;color:var(--dim)">'+L.ch+'</div>'+
+      '<h3>'+L.emoji+' 第 '+L.n+' 关 · '+esc(L.title)+'</h3>'+
+      '<div class="lc-story">'+L.story+'</div>'+
+      '<div class="lc-box"><div class="lc-label">💡 要记住的关键点</div><ul style="margin:4px 0;padding-left:20px">'+L.points.map(function(p){return '<li>'+p+'</li>';}).join('')+'</ul></div>'+
+      '<div class="lc-box"><div class="lc-label">🎯 你的任务</div>'+L.task+'</div>'+
+      '<div class="lc-box"><div class="lc-label">❓ 卡住了看提示</div>'+L.hint+'</div>'+
+      '<div class="lc-btns">'+
+        '<button class="mbtn primary" data-act="start" data-n="'+L.n+'">🚀 开始这一关（载入示例）</button>'+
+        (learn.done.indexOf(L.n)>=0&&L.n<LESSONS.length?'<button class="mbtn" data-act="lesson" data-n="'+(L.n+1)+'">下一关 →</button>':'')+
+        '<button class="mbtn" data-act="back">← 返回关卡列表</button>'+
+      '</div>'+
+      '<div class="lc-hint">载入后，在右边的代码区完成任务，再回到这里点"检查任务"。</div>'+
+    '</div>';
+    box.innerHTML=html;
+    bindLcActions();
+  }
+
+  function startLesson(n){
+    var L=null;
+    for(var i=0;i<LESSONS.length;i++) if(LESSONS[i].n===n) L=LESSONS[i];
+    if(!L) return;
+    save();
+    var w={ id:uid(), name:'学习 · 第'+n+'关 '+L.title, html:L.code.html, css:L.code.css, js:L.code.js, template:'', updatedAt:Date.now() };
+    works.push(w); currentId=w.id;
+    loadStateFromWork(w);
+    renderWorkSelect(); syncEditorFromState(); clearConsole();
+    renderPreview('full'); save();
+    learn.cur=n; saveLearn();
+    closeModal('learnOverlay');
+    switchTab('html');
+    setStatus('已载入第 '+n+' 关，去右边改代码吧！');
+    showToast('🎓 第 '+n+' 关已就绪 · 改完回来点检查任务');
+  }
+
+  function checkLesson(){
+    if(!learn.cur){ return; }
+    var L=null;
+    for(var i=0;i<LESSONS.length;i++) if(LESSONS[i].n===learn.cur) L=LESSONS[i];
+    if(!L) return;
+    // 先同步编辑器当前内容到 state
+    if(monacoReady){ state.html=models.html.getValue(); state.css=models.css.getValue(); state.js=models.js.getValue(); }
+    else if(fallbackEl){ state[state.tab]=fallbackEl.value; }
+    var hint=$('lcCheckHint');
+    var ok=false;
+    try{ ok=!!L.check(); }catch(e){ ok=false; }
+    if(ok){
+      if(learn.done.indexOf(L.n)<0){ learn.done.push(L.n); saveLearn(); }
+      if(hint){ hint.style.color='#34c759'; hint.innerHTML='🎉 <b>太棒了，任务完成！</b>'+(L.n<LESSONS.length?' 点下面的"下一关"继续。':' 你已经通关全部课程，恭喜毕业！'); }
+      showToast('🎉 第 '+L.n+' 关通过！');
+      setStatus('✅ 第 '+L.n+' 关完成');
+      renderQuest();
+    } else {
+      if(hint){ hint.style.color='var(--yel)'; hint.textContent='还差一点点～ 再看看任务要求和提示，改完再点检查。'; }
+      showToast('再试试，你快做到了 💪');
+    }
+  }
+
+  function renderHandbook(){
+    var box=$('lcBody');
+    var html='<p style="font-size:12px;color:var(--dim);margin-top:0">用到的语法记不住？点任意一条就能<b>复制到剪贴板</b>，直接粘到代码里用。</p>';
+    HANDBOOK.forEach(function(grp){
+      html+='<div class="lc-hand-group"><h3>'+grp.g+'</h3><div class="lc-hand-list">';
+      grp.items.forEach(function(it){
+        var attr=esc(it.c).replace(/"/g,'&quot;');
+        html+='<div class="lc-hand-item" data-act="copy" data-c="'+attr+'"><div class="lc-hn">'+esc(it.n)+'</div><div class="lc-hc">'+esc(it.c)+'</div></div>';
+      });
+      html+='</div></div>';
+    });
+    box.innerHTML=html;
+    bindLcActions();
+  }
+
+  function renderDict(){
+    var box=$('lcBody');
+    var html='<input class="lc-search" id="lcDictSearch" placeholder="🔍 搜索黑话，比如：变量、函数、if…">';
+    html+='<div id="lcDictList">'+dictRows('')+'</div>';
+    box.innerHTML=html;
+    bindLcActions();
+    var inp=$('lcDictSearch');
+    inp.addEventListener('input', function(){ $('lcDictList').innerHTML=dictRows(this.value.trim()); });
+  }
+  function dictRows(q){
+    var rows=DICT.filter(function(d){ return !q || d.t.toLowerCase().indexOf(q.toLowerCase())>=0 || d.m.indexOf(q)>=0; });
+    if(!rows.length) return '<p class="empty">没找到，换个词试试</p>';
+    return rows.map(function(d){
+      return '<div class="lc-dict-item"><div class="lc-term">'+esc(d.t)+'</div><div class="lc-mean">'+esc(d.m)+'</div><div class="lc-ex">例：'+esc(d.e)+'</div></div>';
+    }).join('');
+  }
+
+  function renderBadges(){
+    var box=$('lcBody');
+    var html='<div class="lc-progress"><span>已获得徽章</span><div class="lc-progress-bar"><i style="width:'+Math.round(BADGES.filter(function(b){return b.test(learn.done);}).length/BADGES.length*100)+'%"></i></div></div>';
+    html+='<div class="lc-badges">';
+    BADGES.forEach(function(b){
+      var got=b.test(learn.done);
+      html+='<div class="lc-badge'+(got?' got':'')+'"><div class="lc-bg">'+b.icon+'</div><div class="lc-bn">'+esc(b.name)+'</div><div class="lc-bd">'+esc(b.desc)+'</div></div>';
+    });
+    html+='</div><p style="font-size:12px;color:var(--dim);text-align:center;margin-top:16px">继续闯关就能点亮更多徽章 🏅</p>';
+    box.innerHTML=html;
+  }
+
+  function bindLcActions(){
+    var box=$('lcBody');
+    var els=box.querySelectorAll('[data-act]');
+    for(var i=0;i<els.length;i++){
+      (function(el){
+        el.addEventListener('click', function(){
+          var act=el.getAttribute('data-act');
+          if(act==='lesson') renderLesson(parseInt(el.getAttribute('data-n'),10));
+          else if(act==='start') startLesson(parseInt(el.getAttribute('data-n'),10));
+          else if(act==='check') checkLesson();
+          else if(act==='reload') startLesson(learn.cur);
+          else if(act==='back') renderQuest();
+          else if(act==='copy'){
+            var txt=el.getAttribute('data-c');
+            learnCopy(txt, function(){ showToast('📋 已复制：'+txt); });
+          }
+        });
+      })(els[i]);
+    }
+  }
+
+  function learnCopy(text, cb){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(cb, function(){ learnFallbackCopy(text,cb); });
+    } else learnFallbackCopy(text,cb);
+  }
+  function learnFallbackCopy(text,cb){
+    var ta=document.createElement('textarea'); ta.value=text;
+    ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); cb(); }catch(e){ showToast('复制失败，请手动选择'); }
+    document.body.removeChild(ta);
+  }
 
   /* ---------- PWA：注册 Service Worker（离线可用） ---------- */
   if('serviceWorker' in navigator && location.protocol.indexOf('http') === 0){
