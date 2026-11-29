@@ -1,0 +1,15 @@
+{
+  "name": "LiveCoder · 实时可视化编程",
+  "short_name": "LiveCoder",
+  "description": "写 HTML/CSS/JavaScript，左边实时看效果的在线编程工具",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#16161f",
+  "theme_color": "#16161f",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
