@@ -182,6 +182,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   <div class="actions">
     <select id="workSelect" title="切换作品"></select>
     <button id="newWorkBtn" class="iconbtn" title="新建作品"><span class="ico">➕</span><span class="lbl">新建</span></button>
+    <button id="deleteWorkQuickBtn" class="iconbtn danger" title="删除当前作品"><span class="ico">🗑</span><span class="lbl">删除</span></button>
     <select id="templateSelect" title="加载示例模板"></select>
     <span class="sep"></span>
     <button id="runBtn" class="iconbtn primary" title="刷新预览 (Ctrl+Enter)"><span class="ico">⟳</span><span class="lbl">运行</span></button>
@@ -1213,6 +1214,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 
     $('workSelect').addEventListener('change', function(){ switchWork(this.value); });
     $('newWorkBtn').addEventListener('click', function(){ newWork(); });
+    $('deleteWorkQuickBtn').addEventListener('click', deleteWork);
     $('renameWorkBtn').addEventListener('click', renameWork);
     $('deleteWorkBtn').addEventListener('click', deleteWork);
     tsel.addEventListener('change', function(){
