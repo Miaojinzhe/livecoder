@@ -176,6 +176,22 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
 .sync-code{width:100%;height:76px;box-sizing:border-box;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--fg);font:11px/1.5 Consolas,monospace;padding:9px;resize:vertical;outline:none}
 .sync-btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .sync-btns .mbtn{flex:1;min-width:120px}
+/* ☁️ 云同步 */
+.cloud-modal{width:min(94vw,600px)}
+.cloud-row{display:flex;flex-direction:column;gap:5px;margin-bottom:13px}
+.cloud-row label{font-size:12px;font-weight:600;color:var(--fg)}
+.cloud-row input,.cloud-row select{width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--fg);font:inherit;font-size:13px;outline:none}
+.cloud-row input:focus,.cloud-row select:focus{border-color:var(--acc)}
+.cloud-status{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:12px;line-height:1.7;margin:12px 0;color:var(--dim)}
+.cloud-status b{color:var(--fg)}
+.cloud-status .on{color:var(--green)}
+.cloud-status .off{color:var(--red)}
+.cloud-steps{font-size:12px;color:var(--dim);line-height:1.8;background:var(--panel2);border-radius:10px;padding:12px 14px;margin-top:10px}
+.cloud-steps b{color:var(--acc)}
+.cloud-steps code{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:11px}
+.cloud-gistid{font:11px/1.5 Consolas,monospace;background:var(--panel2);border:1px dashed var(--line);border-radius:8px;padding:8px 10px;word-break:break-all;color:var(--acc);margin-top:6px;user-select:all}
+.cloud-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.cloud-actions .mbtn{flex:1;min-width:110px}
 /* 分享展示页 */
 .showcase-body{text-align:center}
 .showcase-name{font-size:15px;font-weight:600;margin:0 0 14px;color:var(--fg)}
@@ -10374,7 +10390,8 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     <button id="historyBtn" class="iconbtn" title="查看版本历史"><span class="ico">🕐</span><span class="lbl">历史</span></button>
     <button id="learnBtn" class="iconbtn primary" title="零基础学编程"><span class="ico">🎓</span><span class="lbl">学习</span></button>
     <button id="shareBtn" class="iconbtn primary" title="复制作品分享链接"><span class="ico">🔗</span><span class="lbl">分享</span></button>
-    <button id="syncBtn" class="iconbtn primary" title="手机电脑作品同步"><span class="ico">🔑</span><span class="lbl">同步</span></button>
+    <button id="cloudBtn" class="iconbtn primary" title="☁️ 自动云同步（手机电脑实时同步）"><span class="ico">☁️</span><span class="lbl">云同步</span></button>
+    <button id="syncBtn" class="iconbtn" title="手机电脑作品同步（同步码）"><span class="ico">🔑</span><span class="lbl">同步</span></button>
     <button id="libBtn" class="iconbtn" title="一键引入常用库"><span class="ico">🧩</span><span class="lbl">库</span></button>
     <button id="helpBtn" class="iconbtn" title="新手帮助"><span class="ico">❓</span><span class="lbl">帮助</span></button>
     <button id="mobileViewBtn" class="iconbtn mobile-only" title="切换编辑/预览"><span class="ico">📱</span><span class="lbl">视图</span></button>
@@ -10493,8 +10510,9 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
         <li>注意：手机和电脑的数据<b>不会自动同步</b>，要用链接或备份文件传。</li>
         <li><code>⏪</code> 回退一步，<code>🕐</code> 看所有历史版本。</li>
       </ul>
-      <h3>④ 手机和电脑同步作品 🔑</h3>
-      <p>在电脑上点 <code>🔑 同步</code> → 生成同步码 → 用手机扫二维码（或复制码发到手机）；手机打开网址后点 <code>🔑 同步 → 📥 我要收作品</code> 粘贴即可。<b>数据不上传服务器</b>，谁拿到码谁能看到，别发陌生人。</p>
+      <h3>④ 手机和电脑同步作品 ☁️🔑</h3>
+      <p><b>自动同步（推荐）：</b>点 <code>☁️ 云同步</code>，按提示填一次 GitHub 令牌（弹窗里有傻瓜教程），开启后改动自动上传、打开自动下载，手机电脑实时同步。<br>
+      <b>手动同步码：</b>点 <code>🔑 同步</code> → 生成同步码 → 手机扫码或复制码发过去 → 手机点 <code>🔑 同步 → 📥 我要收作品</code> 粘贴导入。不联网不注册，但每次要手动传。</p>
       <h3>⑤ 手机上怎么用</h3>
       <p>打开永久网址，点 <code>📱</code> 在"编辑"和"预览"之间切换（竖屏自动上下排布，横屏左右分栏）；想装成 App，用浏览器的"添加到主屏幕"。</p>
       <h3>⑥ 更多好玩的</h3>
@@ -10560,6 +10578,51 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       </div>
     </div>
     <div class="modal-foot"><button class="mbtn" data-close="syncOverlay">关闭</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="cloudOverlay">
+  <div class="modal cloud-modal">
+    <h2>☁️ 自动云同步 <button class="modal-x" data-close="cloudOverlay">✕</button></h2>
+    <div class="modal-body">
+      <div class="cloud-status" id="cloudStatus">正在检查状态…</div>
+
+      <div class="cloud-row">
+        <label>① GitHub 用户名</label>
+        <input id="cloudUser" placeholder="例如 Miaojinzhe" autocomplete="off">
+      </div>
+      <div class="cloud-row">
+        <label>② 私人访问令牌（Token）</label>
+        <input id="cloudToken" type="password" placeholder="ghp_ 开头的一串字符" autocomplete="off">
+      </div>
+      <div class="cloud-row">
+        <label>③ 同步间隔</label>
+        <select id="cloudInterval">
+          <option value="10">每 10 秒（几乎实时）</option>
+          <option value="30" selected>每 30 秒（推荐）</option>
+          <option value="60">每 60 秒（省流量）</option>
+          <option value="0">关闭自动，仅手动</option>
+        </select>
+      </div>
+
+      <div class="cloud-actions">
+        <button class="mbtn primary" id="cloudEnableBtn">🚀 启用自动同步</button>
+        <button class="mbtn" id="cloudPushBtn">⬆️ 立即上传</button>
+        <button class="mbtn" id="cloudPullBtn">⬇️ 立即下载</button>
+      </div>
+      <button class="mbtn" id="cloudDisableBtn" style="width:100%;margin-top:8px;color:var(--red)">🛑 关闭并清除令牌</button>
+
+      <div class="cloud-steps">
+        <b>📖 令牌怎么拿？（只做一次，两台设备各做一次）</b><br>
+        1. 电脑浏览器打开 <code>github.com/settings/tokens</code> → 点「Generate new token」→「Fine-grained tokens」<br>
+        2. 起个名字（随便，如 livecoder），Expiration 选 <code>No expiration</code>，权限只勾 <b>Gists: Read and write</b><br>
+        3. 生成后复制那串 <code>ghp_</code> 开头的字符，粘到上面第 ② 栏<br>
+        4. 手机号也填<b>同一个</b>用户名和令牌（或生成一个新令牌），点启用<br>
+        <b>🔒 安全说明：</b>令牌只存在你自己设备的浏览器里，不经过我或任何第三方。数据存在你自己的 GitHub Secret Gist 里（别人搜不到）。令牌权限只有 Gists，删了就失效。<br>
+        <b>⚠️ 冲突规则：</b>两边都改了时，以<b>改动时间更新</b>的那份为准（整体覆盖），所以别同时在两边猛改。
+      </div>
+    </div>
+    <div class="modal-foot"><button class="mbtn" data-close="cloudOverlay">关闭</button></div>
   </div>
 </div>
 
@@ -10874,6 +10937,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     }catch(e){
       setStatus('⚠ 自动保存失败（浏览器存储受限）');
     }
+    cloudNotifyLocalChange();
   }
 
   /* ---------- 版本快照 / 历史 ---------- */
@@ -11165,6 +11229,213 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     }).catch(function(){ alert('相机打开失败，请用复制同步码的方式'); });
   }
   var syncScanRAF = null;
+
+  /* ================= ☁️ 自动云同步（GitHub Gist，令牌存在本机） ================= */
+  var CLOUD_KEY = 'livecoder.cloud.v1';
+  var CLOUD_DESC = 'livecoder-autosync::v1';
+  var CLOUD_FILE = 'livecoder-data.json';
+  var cloudCfg = { token:'', gistId:'', interval:30, enabled:false, deviceId:'', localAt:0, remoteAt:0, lastOk:0 };
+  var cloudTimer = null, cloudPushTimer = null, cloudBusy = false, cloudSuppress = false;
+  function loadCloudCfg(){
+    try{
+      var raw = localStorage.getItem(CLOUD_KEY);
+      if(raw){ var d = JSON.parse(raw); Object.keys(cloudCfg).forEach(function(k){ if(d[k] !== undefined) cloudCfg[k] = d[k]; }); }
+    }catch(e){}
+    if(!cloudCfg.deviceId) cloudCfg.deviceId = uid();
+  }
+  function persistCloudCfg(){ try{ localStorage.setItem(CLOUD_KEY, JSON.stringify(cloudCfg)); }catch(e){} }
+  function cloudHeaders(){
+    return {
+      'Authorization': 'Bearer ' + cloudCfg.token,
+      'Accept': 'application/vnd.github+json',
+      'Content-Type': 'application/json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    };
+  }
+  function cloudFetch(url, opts){
+    opts = opts || {};
+    opts.headers = cloudHeaders();
+    return fetch(url, opts).then(function(r){
+      if(r.status === 401) throw new Error('令牌无效，或没勾 Gists 读写权限');
+      if(r.status === 403) throw new Error('权限不足 / API 限流，稍后再试');
+      if(r.status === 404) throw new Error('找不到同步仓库（Gist 可能被删了）');
+      if(!r.ok) throw new Error('GitHub 返回 ' + r.status);
+      return r.json();
+    });
+  }
+  function cloudPayload(){
+    return {
+      v: 1, app: 'livecoder', device: cloudCfg.deviceId,
+      modifiedAt: cloudCfg.localAt,
+      data: LZString.compressToEncodedURIComponent(JSON.stringify({
+        works: works.map(function(w){
+          return { id:w.id, name:w.name, html:w.html, css:w.css||'', js:w.js||'', template:w.template||'', fav:!!w.fav, updatedAt:w.updatedAt||Date.now() };
+        }),
+        currentId: currentId
+      }))
+    };
+  }
+  function cloudEnsureGist(){
+    return cloudFetch('https://api.github.com/gists?per_page=100').then(function(list){
+      if(!Array.isArray(list)) throw new Error('读取 Gist 列表失败');
+      for(var i=0;i<list.length;i++){
+        if(list[i].description === CLOUD_DESC && list[i].files && list[i].files[CLOUD_FILE]) return list[i].id;
+      }
+      var files = {}; files[CLOUD_FILE] = { content: '{}' };
+      return cloudFetch('https://api.github.com/gists', {
+        method: 'POST', body: JSON.stringify({ description:CLOUD_DESC, public:false, files:files })
+      }).then(function(g){ return g.id; });
+    });
+  }
+  function cloudCheckConfig(){
+    if(!cloudCfg.token) throw new Error('请先填令牌');
+    if(!cloudCfg.gistId) throw new Error('请先点「启用自动同步」');
+  }
+  function cloudPush(silent){
+    if(!cloudCfg.enabled || cloudBusy) return Promise.resolve(false);
+    cloudCheckConfig();
+    cloudBusy = true;
+    if(!silent) setStatus('☁️ 正在上传…');
+    var files = {}; files[CLOUD_FILE] = { content: JSON.stringify(cloudPayload()) };
+    return cloudFetch('https://api.github.com/gists/' + cloudCfg.gistId, {
+      method: 'PATCH', body: JSON.stringify({ files:files })
+    }).then(function(){
+      cloudCfg.remoteAt = cloudCfg.localAt;
+      cloudCfg.lastOk = Date.now(); persistCloudCfg();
+      if(!silent){ setStatus('☁️ 已上传到云端'); showToast('☁️ 已上传，另一台设备稍后会自动收到'); }
+      return true;
+    }).catch(function(e){
+      if(!silent){ setStatus('⚠ 上传失败：' + e.message); showToast('☁️ 上传失败：' + e.message); }
+      return false;
+    }).then(function(ok){ cloudBusy = false; cloudRenderStatus(); return ok; });
+  }
+  function cloudApplyData(d){
+    var json = LZString.decompressFromEncodedURIComponent(d.data);
+    if(!json) throw new Error('云端数据解压失败');
+    var payload = JSON.parse(json);
+    var incoming = (payload.works || []).filter(function(w){ return w && typeof w.html === 'string'; });
+    if(!incoming.length) throw new Error('云端没有作品');
+    cloudSuppress = true;
+    works = incoming.map(function(w){
+      return { id:w.id||uid(), name:String(w.name||'云同步作品').slice(0,40), html:w.html, css:w.css||'', js:w.js||'',
+        template: TEMPLATES[w.template] ? w.template : '', fav:!!w.fav, updatedAt:w.updatedAt||Date.now() };
+    });
+    var cur = works.filter(function(w){ return w.id === payload.currentId; })[0];
+    currentId = cur ? cur.id : works[0].id;
+    loadStateFromWork(currentWork());
+    renderWorkSelect(); syncEditorFromState(); clearConsole(); renderPreview('full');
+    try{ localStorage.setItem(LS_KEY, JSON.stringify({ works:works, currentId:currentId })); }catch(e){}
+    cloudSuppress = false;
+    cloudCfg.localAt = d.modifiedAt || 0;
+    cloudCfg.remoteAt = d.modifiedAt || 0;
+    cloudCfg.lastOk = Date.now(); persistCloudCfg();
+  }
+  function cloudPull(silent){
+    if(!cloudCfg.enabled || cloudBusy) return Promise.resolve(false);
+    cloudCheckConfig();
+    cloudBusy = true;
+    if(!silent) setStatus('☁️ 正在检查云端…');
+    return cloudFetch('https://api.github.com/gists/' + cloudCfg.gistId).then(function(g){
+      var f = g.files && g.files[CLOUD_FILE];
+      if(!f) throw new Error('云端文件不存在');
+      var txt = f.content || '';
+      var d = {};
+      try{ d = JSON.parse(txt); }catch(e){ throw new Error('云端数据格式不对'); }
+      if(!d || !d.data) return false; // 空的初始 gist
+      var remote = parseInt(d.modifiedAt, 10) || 0;
+      cloudCfg.remoteAt = remote;
+      if(remote > (cloudCfg.localAt || 0)){
+        cloudApplyData(d);
+        if(!silent){ setStatus('☁️ 已从云端更新'); showToast('☁️ 已收到另一台设备的作品'); }
+        return true;
+      }
+      if((cloudCfg.localAt || 0) > remote){
+        return cloudPush(true);
+      }
+      cloudCfg.lastOk = Date.now(); persistCloudCfg();
+      return false;
+    }).catch(function(e){
+      if(!silent){ setStatus('⚠ 下载失败：' + e.message); showToast('☁️ 下载失败：' + e.message); }
+      return false;
+    }).then(function(changed){ cloudBusy = false; cloudRenderStatus(); return changed; });
+  }
+  function cloudNotifyLocalChange(){
+    if(cloudSuppress || !cloudCfg.enabled) return;
+    cloudCfg.localAt = Date.now(); persistCloudCfg();
+    clearTimeout(cloudPushTimer);
+    cloudPushTimer = setTimeout(function(){ cloudPush(true); }, 2500);
+  }
+  function cloudStartTimer(){
+    clearInterval(cloudTimer);
+    var sec = parseInt(cloudCfg.interval, 10) || 0;
+    if(sec > 0 && cloudCfg.enabled){
+      cloudTimer = setInterval(function(){ cloudPull(true); }, sec * 1000);
+    }
+  }
+  function cloudEnable(){
+    var token = ($('cloudToken').value || '').trim();
+    var interval = parseInt($('cloudInterval').value, 10);
+    if(!token){ alert('请先填 GitHub 令牌（看下面的 📖 教程）'); return; }
+    if(!/^(ghp_|github_pat_)/.test(token)){ alert('令牌一般以 ghp_ 或 github_pat_ 开头，请检查是否复制完整'); return; }
+    cloudCfg.token = token;
+    cloudCfg.interval = isNaN(interval) ? 30 : interval;
+    setStatus('☁️ 正在连接 GitHub…');
+    cloudEnsureGist().then(function(gid){
+      cloudCfg.gistId = gid;
+      // 首次启用：先看云端是否更新，否则把本机传上去
+      return cloudFetch('https://api.github.com/gists/' + gid).then(function(g){
+        var f = g.files && g.files[CLOUD_FILE];
+        var txt = (f && f.content) || '';
+        var d = {};
+        try{ d = JSON.parse(txt); }catch(e){}
+        if(d && d.data && (parseInt(d.modifiedAt,10)||0) > (cloudCfg.localAt||0)){
+          cloudCfg.enabled = true; persistCloudCfg();
+          cloudSuppress = true; cloudApplyData(d); cloudSuppress = false;
+        }else{
+          cloudCfg.enabled = true; persistCloudCfg();
+          return cloudPush(false);
+        }
+      });
+    }).then(function(){
+      persistCloudCfg(); cloudStartTimer(); cloudRenderStatus();
+      setStatus('☁️ 自动同步已开启');
+      showToast('☁️ 已开启！改动会每 ' + cloudCfg.interval + ' 秒自动同步');
+    }).catch(function(e){
+      cloudCfg.token = ''; persistCloudCfg();
+      setStatus('⚠ 开启失败：' + e.message);
+      alert('开启失败：' + e.message + '\n\n请检查令牌是否填对、是否勾了 Gists 读写权限。');
+      cloudRenderStatus();
+    });
+  }
+  function cloudDisable(){
+    if(!confirm('关闭后不再自动同步，令牌会从此设备清除。云端数据保留。确定吗？')) return;
+    clearInterval(cloudTimer); clearTimeout(cloudPushTimer);
+    cloudTimer = null; cloudPushTimer = null;
+    cloudCfg.enabled = false; cloudCfg.token = ''; cloudCfg.gistId = '';
+    persistCloudCfg();
+    $('cloudToken').value = '';
+    setStatus('☁️ 已关闭自动同步');
+    cloudRenderStatus();
+  }
+  function cloudRenderStatus(){
+    var el = $('cloudStatus');
+    if(!el) return;
+    if(cloudCfg.enabled){
+      var ago = cloudCfg.lastOk ? Math.round((Date.now() - cloudCfg.lastOk)/1000) + ' 秒前' : '尚未同步';
+      el.innerHTML = '<b class="on">● 自动同步已开启</b><br>同步间隔：' + (cloudCfg.interval > 0 ? cloudCfg.interval + ' 秒' : '仅手动') +
+        '　最近成功：' + ago + '<br>云端仓库（Secret Gist）：' +
+        '<span class="cloud-gistid">' + esc(cloudCfg.gistId || '') + '</span>';
+    }else{
+      el.innerHTML = '<b class="off">○ 未开启</b>　当前为手动同步码模式。填好下面的用户名和令牌，点「启用自动同步」即可。';
+    }
+  }
+  function openCloud(){
+    loadCloudCfg();
+    $('cloudToken').value = '';
+    $('cloudInterval').value = String(cloudCfg.interval || 30);
+    cloudRenderStatus();
+    openModal('cloudOverlay');
+  }
 
   function loadData(){
     try{
@@ -11826,6 +12097,15 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     else if(restored) setStatus('已恢复上次的作品');
     checkBackupReminder();
 
+    // ☁️ 自动云同步：恢复配置、启动定时拉取、页面可见时立即拉取
+    loadCloudCfg();
+    if(cloudCfg.enabled){
+      cloudStartTimer();
+      cloudPull(true);
+      document.addEventListener('visibilitychange', function(){ if(!document.hidden) cloudPull(true); });
+      window.addEventListener('online', function(){ cloudPull(true); });
+    }
+
     $('workSelect').addEventListener('change', function(){ switchWork(this.value); });
     $('newWorkBtn').addEventListener('click', function(){ newWork(); });
     $('deleteWorkQuickBtn').addEventListener('click', deleteWork);
@@ -11862,6 +12142,12 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     $('learnBtn').addEventListener('click', openLearn);
     $('libBtn').addEventListener('click', openLib);
     $('syncBtn').addEventListener('click', function(){ syncTab('send'); genSyncCode(); openModal('syncOverlay'); });
+    $('cloudBtn').addEventListener('click', openCloud);
+    $('cloudEnableBtn').addEventListener('click', cloudEnable);
+    $('cloudPushBtn').addEventListener('click', function(){ cloudPush(false); });
+    $('cloudPullBtn').addEventListener('click', function(){ cloudPull(false); });
+    $('cloudDisableBtn').addEventListener('click', cloudDisable);
+    $('cloudInterval').addEventListener('change', function(){ cloudCfg.interval = parseInt(this.value,10); persistCloudCfg(); cloudStartTimer(); cloudRenderStatus(); });
     var stabBtns = document.querySelectorAll('.sync-tab');
     for(var sti=0; sti<stabBtns.length; sti++) stabBtns[sti].addEventListener('click', function(){ syncTab(this.getAttribute('data-stab')); });
     $('syncGenBtn').addEventListener('click', genSyncCode);
