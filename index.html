@@ -45,7 +45,8 @@ select:hover{border-color:var(--line)}
 .more-grid .iconbtn:hover{background:var(--panel2)}
 .more-grid .iconbtn .ico{font-size:16px;line-height:1}
 .more-grid .iconbtn .lbl{font-size:10px;line-height:1;white-space:nowrap}
-.workspace{flex:1;min-height:0;display:grid;grid-template-columns:52% 5px 48%}
+.main-wrap{flex:1;min-height:0;display:flex}
+.workspace{flex:1;min-width:0;min-height:0;display:grid;grid-template-columns:52% 5px 48%}
 .pane{min-width:0;min-height:0;display:flex;flex-direction:column}
 .preview-pane{background:var(--previewBg)}
 .pane-head{height:30px;flex:0 0 30px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:var(--panel);border-bottom:1px solid var(--line);color:var(--dim);font-size:11px;letter-spacing:.5px}
@@ -155,7 +156,50 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
 .lc-badge .lc-bg{font-size:34px;line-height:1}
 .lc-badge .lc-bn{font-size:13px;font-weight:600;margin:8px 0 4px}
 .lc-badge .lc-bd{font-size:11px;color:var(--dim);line-height:1.5}
+/* 一键引入库 */
+.lib-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.lib-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--panel);display:flex;flex-direction:column;gap:6px}
+.lib-card .lib-top{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.lib-card .lib-ico{font-size:22px}
+.lib-card .lib-desc{font-size:12px;color:var(--dim);line-height:1.5;flex:1}
+.lib-card .lib-add{padding:7px 0;border:0;border-radius:8px;background:var(--acc);color:#fff;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.lib-card .lib-add:hover{filter:brightness(1.1)}
+.lib-card .lib-add:disabled{opacity:.5;cursor:default}
+.lib-note{font-size:11px;color:var(--dim);margin-top:14px;line-height:1.6}
+/* 分享展示页 */
+.showcase-body{text-align:center}
+.showcase-name{font-size:15px;font-weight:600;margin:0 0 14px;color:var(--fg)}
+.showcase-body iframe{width:100%;height:min(52vh,420px);border:1px solid var(--line);border-radius:14px;background:#fff}
+.showcase-tip{font-size:12px;color:var(--dim);margin-top:12px}
+.storage-ind{font-size:11px;color:var(--dim);white-space:nowrap;padding:0 4px;cursor:default}
+.storage-ind.warn{color:var(--yel)}
+.storage-ind.danger{color:var(--red)}
+/* 作品侧边栏 */
+.work-sidebar{width:230px;flex:0 0 230px;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+body.no-sidebar .work-sidebar{display:none}
+.ws-head{padding:12px 12px 8px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:13px}
+.ws-head .ws-toggle{cursor:pointer;color:var(--dim);font-size:14px;background:none;border:0;padding:2px 6px;border-radius:6px}
+.ws-head .ws-toggle:hover{background:var(--panel2);color:var(--fg)}
+.ws-search{margin:10px 12px 6px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--fg);font:inherit;font-size:12px;outline:0;width:calc(100% - 24px)}
+.ws-tools{display:flex;gap:4px;padding:0 12px 8px}
+.ws-tools button{flex:1;padding:5px 0;border:1px solid var(--line);border-radius:7px;background:var(--panel2);color:var(--dim);font-size:11px;cursor:pointer}
+.ws-tools button:hover{color:var(--acc);border-color:var(--acc)}
+.ws-tools button.on{color:var(--acc);border-color:var(--acc)}
+.ws-list{flex:1;min-height:0;overflow-y:auto;padding:4px 8px 12px}
+.ws-item{display:flex;align-items:center;gap:6px;padding:8px 8px;border-radius:9px;cursor:pointer;font-size:13px;margin-bottom:2px;transition:.12s}
+.ws-item:hover{background:var(--panel2)}
+.ws-item.active{background:var(--acc);color:#fff}
+.ws-item .ws-fav{font-size:12px;cursor:pointer;flex:0 0 auto;opacity:.35}
+.ws-item .ws-fav.on{opacity:1}
+.ws-item .ws-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ws-item .ws-time{font-size:10px;opacity:.6;flex:0 0 auto}
+.ws-sidebar-tab{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:30;background:var(--panel);border:1px solid var(--line);border-left:0;border-radius:0 8px 8px 0;padding:8px 5px;cursor:pointer;color:var(--dim);font-size:12px;display:none;writing-mode:vertical-rl;letter-spacing:2px}
+body.no-sidebar .ws-sidebar-tab{display:block}
 @media(max-width:820px){
+  .work-sidebar{display:none!important}
+  .ws-sidebar-tab{display:none!important}
+  .show-modal{width:min(92vw,680px)}
+
   .lc-body{padding:12px 14px;max-height:74vh}
   .lc-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
   .lc-card{padding:10px}
@@ -189,6 +233,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     <button id="historyBtn" class="iconbtn" title="查看版本历史"><span class="ico">🕐</span><span class="lbl">历史</span></button>
     <button id="learnBtn" class="iconbtn primary" title="零基础学编程"><span class="ico">🎓</span><span class="lbl">学习</span></button>
     <button id="shareBtn" class="iconbtn primary" title="复制作品分享链接"><span class="ico">🔗</span><span class="lbl">分享</span></button>
+    <button id="libBtn" class="iconbtn" title="一键引入常用库"><span class="ico">🧩</span><span class="lbl">库</span></button>
     <button id="helpBtn" class="iconbtn" title="新手帮助"><span class="ico">❓</span><span class="lbl">帮助</span></button>
     <button id="mobileViewBtn" class="iconbtn mobile-only" title="切换编辑/预览"><span class="ico">📱</span><span class="lbl">视图</span></button>
     <div class="more-wrap">
@@ -218,6 +263,17 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 </header>
 <input type="file" id="importFile" accept=".json,application/json" hidden>
 
+<div class="main-wrap">
+<aside class="work-sidebar" id="workSidebar">
+  <div class="ws-head"><span>📁 我的作品 <span id="wsCount" style="color:var(--dim);font-weight:400">0</span></span><button class="ws-toggle" id="wsToggle" title="收起侧边栏">◀</button></div>
+  <input class="ws-search" id="wsSearch" placeholder="🔍 搜索作品…">
+  <div class="ws-tools">
+    <button id="wsSortRecent" class="on" title="按最近修改排序">🕐 最近</button>
+    <button id="wsSortFav" title="按收藏排序">⭐ 收藏</button>
+  </div>
+  <div class="ws-list" id="wsList"></div>
+</aside>
+<button class="ws-sidebar-tab" id="wsShowTab" title="展开作品列表">📁 作品</button>
 <main class="workspace" id="workspace">
   <section class="pane preview-pane" id="previewPane">
     <div class="pane-head"><span>预览</span>
@@ -243,6 +299,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     </div>
   </section>
 </main>
+</div>
 
 <footer class="bottom" id="bottom">
   <div class="console-head">
@@ -252,6 +309,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     <select id="fontSelect" title="编辑器字号">
       <option value="12">A-</option><option value="14">A</option><option value="16">A+</option><option value="18">A++</option>
     </select>
+    <span class="storage-ind" id="storageInd" title="本机存储用量">💾 --</span>
     <button id="themeBtn" class="iconbtn" title="切换亮色/暗色主题">☀️</button>
     <button id="clearBtn" class="iconbtn" title="清空控制台" style="width:24px;height:24px;font-size:13px">🧹</button>
   </div>
@@ -295,7 +353,14 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       </ul>
       <h3>④ 手机上怎么用</h3>
       <p>打开永久网址，点 <code>📱</code> 在"编辑"和"预览"之间切换；想装成 App，用浏览器的"添加到主屏幕"。</p>
-      <h3>⑤ 快捷键</h3>
+      <h3>⑤ 更多好玩的</h3>
+      <ul>
+        <li>左侧 <code>📁 作品列表</code>：作品多了好找，点 ⭐ 收藏、输入关键字搜索、双击改名；点顶部 ◀ 可收起。</li>
+        <li>点 <code>🧩 库</code>：一键把图表（Chart.js）、3D（Three.js）、动画（GSAP）等加进作品。</li>
+        <li>写代码时打几个字母会<b>自动提示补全</b>（比如打 <code>log</code> 回车就出 console.log），按 <code>Tab</code> 快速填入。</li>
+        <li>底部 <code>💾</code> 显示存储用量，快满时会提醒你备份。</li>
+      </ul>
+      <h3>⑥ 快捷键</h3>
       <p><code>Ctrl+S</code> 保存 · <code>Ctrl+Enter</code> 运行 · <code>Ctrl+Shift+F</code> 格式化 · <code>Ctrl+1/2/3</code> 切换代码标签</p>
     </div>
     <div class="modal-foot"><button class="mbtn primary" data-close="helpOverlay">知道了，开始玩 🎉</button></div>
@@ -307,6 +372,32 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     <h2>🕐 版本历史 <button class="modal-x" data-close="historyOverlay">✕</button></h2>
     <div class="modal-body" id="historyList"></div>
     <div class="modal-foot"><button class="mbtn" data-close="historyOverlay">关闭</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="libOverlay">
+  <div class="modal">
+    <h2>🧩 一键引入常用库 <button class="modal-x" data-close="libOverlay">✕</button></h2>
+    <div class="modal-body">
+      <p style="color:var(--dim);font-size:13px;margin:0 0 16px">点一下就把库加到你的作品里，会自动在 HTML 里插入 <code>&lt;script&gt;</code> 标签。首次使用需要联网加载。</p>
+      <div id="libList" class="lib-list"></div>
+    </div>
+    <div class="modal-foot"><button class="mbtn" data-close="libOverlay">关闭</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="showcaseOverlay">
+  <div class="modal show-modal">
+    <h2>🎁 朋友分享的作品 <button class="modal-x" data-close="showcaseOverlay">✕</button></h2>
+    <div class="showcase-body">
+      <div class="showcase-name" id="showcaseName"></div>
+      <iframe id="showcaseFrame" sandbox="allow-scripts allow-modals allow-popups" title="分享作品预览"></iframe>
+      <div class="showcase-tip">这是朋友做的一个小作品 👆 喜欢的话可以打开编辑器继续改）</div>
+    </div>
+    <div class="modal-foot">
+      <button class="mbtn" data-close="showcaseOverlay">先逛逛</button>
+      <button class="mbtn primary" id="showcaseEdit">✏️ 打开编辑器继续修改</button>
+    </div>
   </div>
 </div>
 
@@ -386,6 +477,30 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       html: '<div class="calc">\n  <div id="screen"></div>\n  <div class="keys" id="keys"></div>\n</div>',
       css: 'body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0f172a;font-family:-apple-system,sans-serif}\n.calc{width:260px;background:#1e293b;padding:18px;border-radius:18px;box-shadow:0 16px 40px #0006}\n#screen{background:#0b1220;color:#e2e8f0;height:60px;line-height:60px;text-align:right;padding:0 16px;font-size:30px;border-radius:10px;margin-bottom:14px;overflow:hidden}\n.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}\n.keys button{padding:14px 0;border:0;border-radius:10px;background:#334155;color:#e2e8f0;font-size:18px;cursor:pointer}\n.keys button.op{background:#38bdf8;color:#0f172a}\n.keys button.eq{background:#f97316;color:#fff}\n.keys button:active{filter:brightness(1.2)}',
       js: 'var s="";\nvar scr=document.getElementById("screen");\nvar layout=["7","8","9","/","4","5","6","*","1","2","3","-","C","0",".","+","="];\nvar keys=document.getElementById("keys");\nlayout.forEach(function(v){\n  var b=document.createElement("button");\n  b.textContent=v;\n  b.className=(v==="="?"eq":(v==="C"||"/"===v||v==="*"||v==="-"||v==="+"||v==="."?"op":""));\n  b.onclick=function(){ hit(v); };\n  keys.appendChild(b);\n});\nfunction hit(v){\n  if(v==="C"){ s=""; }\n  else if(v==="="){\n    try{ s=String(Math.round(eval(s)*1000000)/1000000); }\n    catch(e){ s="错误"; }\n  } else { s+=v; }\n  scr.textContent=s||"0";\n}\nscr.textContent="0";\nconsole.log("计算器就绪");'
+    },
+    countdown: {
+      name: '⏳ 倒计时',
+      html: '<div class="wrap">\n  <h1>⏳ 倒计时</h1>\n  <div class="row">\n    <input id="sec" type="number" value="10" min="1" max="9999">\n    <button id="start">开始</button>\n    <button id="reset" class="g">重置</button>\n  </div>\n  <div id="disp">10</div>\n  <div id="msg">设置秒数，点「开始」倒计时</div>\n</div>',
+      css: 'body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);font-family:-apple-system,"Microsoft YaHei",sans-serif;color:#fff}\n.wrap{text-align:center;background:#ffffff12;padding:36px 44px;border-radius:20px}\nh1{margin:0 0 20px;font-size:24px}\n.row{display:flex;gap:10px;justify-content:center}\ninput{width:90px;padding:10px;border:0;border-radius:8px;font:20px Consolas,monospace;text-align:center;outline:0}\nbutton{padding:10px 18px;border:0;border-radius:8px;background:#38bdf8;color:#0f2027;font-size:15px;font-weight:700;cursor:pointer}\nbutton.g{background:#ffffff30;color:#fff}\n#disp{font-size:88px;font-weight:800;margin:18px 0 6px;font-variant-numeric:tabular-nums}\n#msg{color:#b8d4e3;font-size:13px}',
+      js: 'var timer = null;\nvar disp = document.getElementById("disp");\nvar msg = document.getElementById("msg");\nfunction setText(n){ disp.textContent = String(n); }\nfunction start(){\n  var n = parseInt(document.getElementById("sec").value, 10);\n  if(isNaN(n) || n < 1){ msg.textContent = "请输入 1 以上的秒数"; return; }\n  clearInterval(timer);\n  setText(n); msg.textContent = "倒计时中…";\n  timer = setInterval(function(){\n    n--; setText(n);\n    if(n <= 0){ clearInterval(timer); msg.textContent = "⏰ 时间到！"; console.log("倒计时结束"); }\n  }, 1000);\n  console.log("开始倒计时", n, "秒");\n}\ndocument.getElementById("start").onclick = start;\ndocument.getElementById("reset").onclick = function(){ clearInterval(timer); setText(document.getElementById("sec").value || 0); msg.textContent = "已重置"; };\nconsole.log("倒计时就绪");'
+    },
+    random: {
+      name: '🎲 随机数生成器',
+      html: '<div class="wrap">\n  <h1>🎲 随机数生成器</h1>\n  <div class="row">\n    <input id="min" type="number" value="1" placeholder="最小">\n    <span>～</span>\n    <input id="max" type="number" value="100" placeholder="最大">\n  </div>\n  <button id="go">🎲 摇一摇</button>\n  <div id="out">?</div>\n  <div id="hist">历史：暂无</div>\n</div>',
+      css: 'body{margin:0;min-height:100vh;display:grid;place-items:center;background:#16161f;color:#e6e6f2;font-family:-apple-system,"Microsoft YaHei",sans-serif}\n.wrap{text-align:center;background:#262638;padding:34px 42px;border-radius:20px;box-shadow:0 16px 40px #0006}\nh1{margin:0 0 20px;font-size:22px}\n.row{display:flex;gap:10px;align-items:center;justify-content:center}\ninput{width:100px;padding:10px;border:1px solid #454558;border-radius:8px;background:#1e1e2b;color:#e6e6f2;font:inherit;text-align:center;outline:0}\nbutton{margin-top:18px;padding:12px 28px;border:0;border-radius:10px;background:#7aa2f7;color:#16161f;font-size:16px;font-weight:700;cursor:pointer}\nbutton:active{transform:scale(.95)}\n#out{font-size:80px;font-weight:800;color:#7aa2f7;margin:20px 0 8px;font-variant-numeric:tabular-nums}\n#hist{color:#8f8fae;font-size:12px;max-width:320px;line-height:1.6}',
+      js: 'var out = document.getElementById("out");\nvar hist = [];\nfunction roll(){\n  var a = parseInt(document.getElementById("min").value, 10);\n  var b = parseInt(document.getElementById("max").value, 10);\n  if(isNaN(a)) a = 0; if(isNaN(b)) b = 100;\n  if(a > b){ var t = a; a = b; b = t; }\n  var n = Math.floor(Math.random() * (b - a + 1)) + a;\n  out.textContent = n;\n  hist.unshift(n); if(hist.length > 10) hist.pop();\n  document.getElementById("hist").textContent = "历史：" + hist.join("、");\n  console.log("摇出", n);\n}\ndocument.getElementById("go").onclick = roll;\nconsole.log("随机数生成器就绪");'
+    },
+    color: {
+      name: '🎨 颜色选择器',
+      html: '<div class="wrap">\n  <h1>🎨 颜色选择器</h1>\n  <div class="stage" id="stage">\n    <input type="color" id="picker" value="#7aa2f7">\n  </div>\n  <div class="hex" id="hex">#7AA2F7</div>\n  <div class="row">\n    <button id="copy">复制色值</button>\n    <button id="rand" class="g">随机颜色</button>\n  </div>\n  <p>点中间的圆圈选颜色，试试换个背景</p>\n</div>',
+      css: 'body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f1f5f9;font-family:-apple-system,"Microsoft YaHei",sans-serif;color:#334155}\n.wrap{text-align:center;background:#fff;padding:32px 40px;border-radius:18px;box-shadow:0 12px 30px #0f172a18}\nh1{margin:0 0 18px;font-size:21px}\n.stage{width:180px;height:180px;margin:0 auto;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 24px #0002;transition:background .2s}\ninput[type=color]{width:64px;height:64px;border:3px solid #fff;border-radius:50%;cursor:pointer;background:none;box-shadow:0 2px 10px #0003}\n.hex{font:700 26px Consolas,monospace;margin:18px 0;color:#0f172a}\n.row{display:flex;gap:10px;justify-content:center}\nbutton{padding:9px 18px;border:0;border-radius:8px;background:#334155;color:#fff;font:inherit;cursor:pointer}\nbutton.g{background:#94a3b8}\np{color:#94a3b8;font-size:12px;margin:16px 0 0}',
+      js: 'var picker = document.getElementById("picker");\nvar stage = document.getElementById("stage");\nvar hex = document.getElementById("hex");\nfunction update(){\n  var c = picker.value;\n  stage.style.background = c;\n  hex.textContent = c.toUpperCase();\n  console.log("当前颜色", c);\n}\npicker.oninput = update;\ndocument.getElementById("copy").onclick = function(){\n  try{ navigator.clipboard.writeText(hex.textContent); console.log("已复制", hex.textContent); }\n  catch(e){ console.log("复制失败，手动复制", hex.textContent); }\n};\ndocument.getElementById("rand").onclick = function(){\n  var n = Math.floor(Math.random()*16777215).toString(16).padStart(6, "0");\n  picker.value = "#" + n; update();\n};\nupdate();\nconsole.log("颜色选择器就绪");'
+    },
+    balloon: {
+      name: '🎈 打气球小游戏',
+      html: '<div class="wrap">\n  <h1>🎈 打气球</h1>\n  <div class="bar">得分 <b id="score">0</b> ｜ 时间 <b id="time">30</b>s ｜ <button id="start">开始游戏</button></div>\n  <div id="field"><div id="tip">点「开始游戏」，戳破飘起来的气球！</div></div>\n</div>',
+      css: 'body{margin:0;overflow:hidden;background:linear-gradient(#a8edea,#fed6e3);font-family:-apple-system,"Microsoft YaHei",sans-serif}\n.wrap{position:relative;height:100vh}\nh1{position:absolute;top:14px;left:20px;margin:0;font-size:20px;color:#334155}\n.bar{position:absolute;top:16px;right:20px;color:#334155;font-size:14px;z-index:5}\n.bar b{font-size:18px;color:#e11d48}\nbutton{padding:6px 14px;border:0;border-radius:8px;background:#334155;color:#fff;font:inherit;cursor:pointer}\n#field{position:absolute;inset:0;overflow:hidden}\n#tip{position:absolute;top:50%;left:0;right:0;text-align:center;color:#64748b;font-size:16px}\n.balloon{position:absolute;bottom:-80px;font-size:46px;cursor:pointer;user-select:none;animation:rise linear forwards}\n@keyframes rise{to{transform:translateY(-110vh) rotate(20deg)}}\n.pop{position:absolute;font-size:22px;color:#e11d48;pointer-events:none;animation:fade .5s forwards}\n@keyframes fade{to{opacity:0;transform:translateY(-30px)}}',
+      js: 'var field = document.getElementById("field");\nvar score = 0, time = 30, timer = null, spawn = null, playing = false;\nfunction bubble(){\n  var b = document.createElement("div");\n  b.className = "balloon";\n  b.textContent = "🎈";\n  b.style.left = (Math.random()*88 + 4) + "%";\n  var dur = 3 + Math.random()*2;\n  b.style.animationDuration = dur + "s";\n  b.onclick = function(){\n    if(!playing) return;\n    score += 1; document.getElementById("score").textContent = score;\n    var p = document.createElement("div"); p.className = "pop"; p.textContent = "💥";\n    p.style.left = b.style.left; p.style.bottom = (Math.random()*60+30) + "%";\n    field.appendChild(p); setTimeout(function(){ p.remove(); }, 500);\n    b.remove(); console.log("戳破一个！得分", score);\n  };\n  b.addEventListener("animationend", function(){ b.remove(); });\n  field.appendChild(b);\n}\nfunction start(){\n  score = 0; time = 30; playing = true;\n  document.getElementById("score").textContent = 0;\n  document.getElementById("time").textContent = time;\n  var tip = document.getElementById("tip"); if(tip) tip.remove();\n  clearInterval(timer); clearInterval(spawn);\n  spawn = setInterval(bubble, 600);\n  timer = setInterval(function(){\n    time--; document.getElementById("time").textContent = time;\n    if(time <= 0){\n      clearInterval(timer); clearInterval(spawn); playing = false;\n      field.innerHTML = "";\n      var end = document.createElement("div"); end.id = "tip";\n      end.textContent = "⏰ 时间到！你戳破了 " + score + " 个气球，点「开始游戏」再来一局";\n      field.appendChild(end); console.log("游戏结束，得分", score);\n    }\n  }, 1000);\n  console.log("游戏开始！");\n}\ndocument.getElementById("start").onclick = start;\nconsole.log("打气球小游戏就绪");'
     }
   };
 
@@ -394,6 +509,15 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     css: 'body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:sans-serif;background:#f1f5f9;color:#334155}\n.card{text-align:center;background:#fff;padding:36px 48px;border-radius:16px;box-shadow:0 10px 30px #0f172a12}',
     js: 'console.log("新作品已创建");'
   };
+
+  /* 可一键引入的常用库（CDN，首次使用需联网） */
+  var LIBRARIES = [
+    { id:'chart', ico:'📊', name:'Chart.js', desc:'画漂亮图表：折线、柱状、饼图。加一个 canvas，几行代码出图。', url:'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js', demo:'<canvas id="myChart" width="320" height="200"></canvas>', demojs:'new Chart(document.getElementById("myChart"),{type:"bar",data:{labels:["苹果","香蕉","橘子"],datasets:[{label:"销量",data:[12,19,8],backgroundColor:["#ff6b6b","#ffd93d","#6bcf7f"]}]}});' },
+    { id:'three', ico:'🧊', name:'Three.js', desc:'3D 神器：立方体、球体、旋转动画，做炫酷立体效果。', url:'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js', demo:'<div id="scene"></div>', demojs:'var s=new THREE.Scene(),c=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,0.1,1000),r=new THREE.WebGLRenderer();r.setSize(innerWidth,innerHeight);document.getElementById("scene").appendChild(r.domElement);var m=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshNormalMaterial());s.add(m);c.position.z=3;function a(){requestAnimationFrame(a);m.rotation.x+=0.01;m.rotation.y+=0.01;r.render(s,c)}a();' },
+    { id:'gsap', ico:'🎬', name:'GSAP', desc:'专业动画库：让元素飞入、弹跳、渐变，动画更顺滑。', url:'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js', demo:'<div id="box" style="width:80px;height:80px;background:#0a84ff;border-radius:12px"></div>', demojs:'gsap.to("#box",{x:220,rotation:360,duration:2,repeat:-1,yoyo:true,ease:"bounce.out"});' },
+    { id:'jquery', ico:'⚡', name:'jQuery', desc:'老牌库：用 $ 选择器更方便地操作网页，很多教程都在用。', url:'https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js', demo:'<button id="jbtn">点我</button><p id="jmsg"></p>', demojs:'$("#jbtn").click(function(){$("#jmsg").text("jQuery 你好！");});' },
+    { id:'anime', ico:'✨', name:'Anime.js', desc:'轻量动画库：数字滚动、路径动画、彩色过渡，简单好用。', url:'https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js', demo:'<div id="nums" style="font-size:48px;font-weight:700;color:#0a84ff">0</div>', demojs:'anime({targets:"#nums",innerText:[0,100],round:1,duration:2000,easing:"easeOutExpo"});' }
+  ];
 
   var state = { html:'', css:'', js:'', tab:'html' };
   var works = [];
@@ -740,6 +864,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     try{ document.execCommand('copy'); }catch(e){}
     document.body.removeChild(ta);
   }
+  var pendingShareData = null;
   function loadShareFromHash(){
     var h = location.hash || '';
     if(h.indexOf('#share=') !== 0) return false;
@@ -752,10 +877,23 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       };
       works.push(w);
       currentId = w.id;
+      pendingShareData = { name:w.name, html:d.html, css:d.css || '', js:d.js || '' };
       try{ history.replaceState(null, '', location.pathname + location.search); }
       catch(e){ location.hash = ''; }
       return true;
     }catch(e){ return false; }
+  }
+
+  function buildDocFor(html, css, js){
+    var s = String(js || '').replace(/<\/script/gi, '<\\/script');
+    return '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><style id="lc-style">' + (css || '') + '<\/style><\/head><body>' + (html || '') + '<script>' + s + '<\/script><\/body><\/html>';
+  }
+  function showShowcase(data){
+    if(!data) return;
+    $('showcaseName').textContent = '🎁 ' + data.name;
+    var f = $('showcaseFrame');
+    f.srcdoc = buildDocFor(data.html, data.css, data.js);
+    openModal('showcaseOverlay');
   }
 
   function loadData(){
@@ -790,10 +928,149 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     works.forEach(function(w){
       var o = document.createElement('option');
       o.value = w.id;
-      o.textContent = w.name;
+      o.textContent = (w.fav ? '⭐ ' : '') + w.name;
       sel.appendChild(o);
     });
     sel.value = currentId;
+    renderSidebar();
+    updateStorageInfo();
+  }
+
+  /* ---------- 作品侧边栏：搜索 / 收藏 / 排序 ---------- */
+  var WS_SORT_KEY = 'livecoder.wssort.v1';
+  var wsSort = 'recent';
+  try{ wsSort = localStorage.getItem(WS_SORT_KEY) || 'recent'; }catch(e){}
+  function renderSidebar(){
+    var list = $('wsList');
+    if(!list) return;
+    var q = ($('wsSearch').value || '').trim().toLowerCase();
+    var arr = works.filter(function(w){ return !q || String(w.name).toLowerCase().indexOf(q) >= 0; });
+    arr.sort(function(a,b){
+      if(wsSort === 'fav'){
+        if(!!a.fav !== !!b.fav) return a.fav ? -1 : 1;
+      }
+      return (b.updatedAt || 0) - (a.updatedAt || 0);
+    });
+    $('wsCount').textContent = works.length;
+    $('wsSortRecent').classList.toggle('on', wsSort === 'recent');
+    $('wsSortFav').classList.toggle('on', wsSort === 'fav');
+    list.innerHTML = '';
+    if(!arr.length){
+      var em = document.createElement('div');
+      em.style.cssText = 'color:var(--dim);font-size:12px;text-align:center;padding:16px 6px';
+      em.textContent = q ? '没有匹配的作品' : '还没有作品';
+      list.appendChild(em);
+      return;
+    }
+    arr.forEach(function(w){
+      var row = document.createElement('div');
+      row.className = 'ws-item' + (w.id === currentId ? ' active' : '');
+      var fav = document.createElement('span');
+      fav.className = 'ws-fav' + (w.fav ? ' on' : '');
+      fav.textContent = '⭐';
+      fav.title = w.fav ? '取消收藏' : '收藏';
+      fav.addEventListener('click', function(e){
+        e.stopPropagation();
+        w.fav = !w.fav; save(); renderWorkSelect();
+      });
+      var nm = document.createElement('span');
+      nm.className = 'ws-name';
+      nm.textContent = w.name;
+      var tm = document.createElement('span');
+      tm.className = 'ws-time';
+      var d = new Date(w.updatedAt || Date.now());
+      tm.textContent = String(d.getMonth()+1) + '/' + String(d.getDate());
+      row.appendChild(fav); row.appendChild(nm); row.appendChild(tm);
+      row.addEventListener('click', function(){ switchWork(w.id); });
+      row.addEventListener('dblclick', function(){ renameWork(); });
+      list.appendChild(row);
+    });
+  }
+  function setWsSort(v){
+    wsSort = v;
+    try{ localStorage.setItem(WS_SORT_KEY, v); }catch(e){}
+    renderSidebar();
+  }
+  function toggleSidebar(show){
+    document.body.classList.toggle('no-sidebar', !show);
+    if(monacoReady) setTimeout(function(){ editor.layout(); }, 50);
+  }
+
+  /* ---------- 存储用量与备份提醒 ---------- */
+  function storageBytes(){
+    var total = 0;
+    try{
+      for(var i=0;i<localStorage.length;i++){
+        var k = localStorage.key(i);
+        total += (k.length + (localStorage.getItem(k) || '').length) * 2;
+      }
+    }catch(e){}
+    return total;
+  }
+  function updateStorageInfo(){
+    var el = $('storageInd');
+    if(!el) return;
+    var bytes = storageBytes();
+    var kb = bytes / 1024;
+    var txt = kb < 1024 ? Math.round(kb) + 'KB' : (kb/1024).toFixed(1) + 'MB';
+    el.textContent = '💾 ' + txt;
+    el.classList.remove('warn', 'danger');
+    el.title = '本机已用约 ' + txt + '（上限通常 5MB）。点 📤 备份可防丢失。';
+    if(bytes > 4 * 1024 * 1024){ el.classList.add('danger'); el.title = '⚠ 存储快满了！请尽快点 📤 备份，然后清理旧作品。'; }
+    else if(bytes > 2 * 1024 * 1024){ el.classList.add('warn'); }
+  }
+  function checkBackupReminder(){
+    var KEY = 'livecoder.backupRemind.v1';
+    var now = Date.now();
+    var last = 0;
+    try{ last = parseInt(localStorage.getItem(KEY) || '0', 10) || 0; }catch(e){}
+    if(now - last < 7 * 24 * 3600 * 1000) return; // 7 天提醒一次
+    if(works.length < 1) return;
+    try{ localStorage.setItem(KEY, String(now)); }catch(e){}
+    setTimeout(function(){ showToast('💾 提示：记得点 📤 备份作品，防止数据丢失'); }, 1800);
+  }
+
+  /* ---------- 一键引入常用库 ---------- */
+  function openLib(){
+    var box = $('libList');
+    box.innerHTML = '';
+    LIBRARIES.forEach(function(lib){
+      var card = document.createElement('div');
+      card.className = 'lib-card';
+      var top = document.createElement('div');
+      top.className = 'lib-top';
+      top.innerHTML = '<span class="lib-ico">' + lib.ico + '</span>' + esc(lib.name);
+      var desc = document.createElement('div');
+      desc.className = 'lib-desc';
+      desc.textContent = lib.desc;
+      var btn = document.createElement('button');
+      btn.className = 'lib-add';
+      var added = state.html.indexOf(lib.url) >= 0;
+      btn.textContent = added ? '✓ 已添加' : '＋ 添加到作品';
+      btn.disabled = added;
+      btn.addEventListener('click', function(){ addLibrary(lib); });
+      card.appendChild(top); card.appendChild(desc); card.appendChild(btn);
+      box.appendChild(card);
+    });
+    var note = document.createElement('div');
+    note.className = 'lib-note';
+    note.textContent = '说明：库从网络加载，作品分享给朋友时对方也需要联网。添加后会在 HTML 里插入 script 标签和一小段示例代码，你可以随意修改或删除。';
+    box.appendChild(note);
+    openModal('libOverlay');
+  }
+  function addLibrary(lib){
+    save();
+    if(state.html.indexOf(lib.url) >= 0){ showToast('这个库已经添加过了'); return; }
+    var tag = '<scr' + 'ipt src="' + lib.url + '"></scr' + 'ipt>';
+    var demo = '\n【' + lib.name + ' 示例代码，可随意修改】\n' + lib.demo + '\n<scr' + 'ipt>' + lib.demojs + '<\/scr' + 'ipt>';
+    state.html = tag + '\n' + state.html + demo;
+    syncEditorFromState();
+    renderPreview('full');
+    save();
+    closeModal('libOverlay');
+    switchTab('html');
+    setStatus('已添加 ' + lib.name + '（示例代码在 HTML 末尾）');
+    showToast('🧩 已添加 ' + lib.name + '，看看预览效果');
   }
 
   function syncEditorFromState(){
@@ -1128,6 +1405,72 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
         schedulePreview();
       });
     });
+    registerSnippets();
+  }
+
+  /* ---------- 内置代码补全（离线可用，专为新手整理） ---------- */
+  function registerSnippets(){
+    // 每个语言一组常用代码片段：打几个字母就会提示，回车插入
+    var SNIPS = {
+      javascript: [
+        ['log','console.log("${1:内容}");','打印到控制台'],
+        ['var','var ${1:名字} = ${2:值};','定义变量'],
+        ['fn','function ${1:名字}(){\n  $0\n}','定义函数'],
+        ['if','if(${1:条件}){\n  $0\n}','条件判断'],
+        ['ifelse','if(${1:条件}){\n  $0\n}else{\n  \n}','条件判断（带否则）'],
+        ['for','for(var ${1:i}=0; ${1:i}<${2:10}; ${1:i}++){\n  $0\n}','循环'],
+        ['get','document.getElementById("${1:id}")','按 id 找页面元素'],
+        ['query','document.querySelector("${1:选择器}")','按选择器找元素'],
+        ['onclick','document.getElementById("${1:id}").onclick = function(){\n  $0\n};','给按钮加点击事件'],
+        ['addlistener','${1:元素}.addEventListener("${2:click}", function(){\n  $0\n});','添加事件监听'],
+        ['text','${1:元素}.textContent = ${2:"文字"};','修改元素文字'],
+        ['style','${1:元素}.style.${2:color} = "${3:red}";','修改元素样式'],
+        ['timer','setInterval(function(){\n  $0\n}, ${1:1000});','定时器（反复执行）'],
+        ['random','Math.floor(Math.random() * ${1:100}) + 1','随机数'],
+        ['alert','alert("${1:提示}");','弹窗提示'],
+        ['array','var ${1:arr} = [${2:1, 2, 3}];','数组'],
+        ['foreach','${1:数组}.forEach(function(item){\n  console.log(item);\n});','遍历数组']
+      ],
+      html: [
+        ['div','<div>${1:内容}</div>','块容器'],
+        ['btn','<button id="${1:btn}">${2:点我}</button>','按钮'],
+        ['p','<p>${1:一段文字}</p>','段落'],
+        ['h1','<h1>${1:标题}</h1>','大标题'],
+        ['img','<img src="${1:图片地址}" alt="${2:说明}">','图片'],
+        ['input','<input type="${1:text}" id="${2:inp}" placeholder="${3:提示}">','输入框'],
+        ['canvas','<canvas id="${1:c}" width="400" height="300"></canvas>','画布'],
+        ['script','<script>\n$0\n<\/script>','脚本标签'],
+        ['style','<style>\n$0\n<\/style>','样式标签']
+      ],
+      css: [
+        ['bg','background: ${1:#fff};','背景色'],
+        ['flex','display: flex;\nalign-items: center;\njustify-content: center;','弹性居中'],
+        ['card','background: #fff;\npadding: 20px;\nborder-radius: 12px;\nbox-shadow: 0 8px 24px rgba(0,0,0,.1);','卡片样式'],
+        ['anim','@keyframes ${1:move}{\n  from{ $0 }\n  to{ }\n}','动画关键帧'],
+        ['grad','background: linear-gradient(135deg, ${1:#667eea}, ${2:#764ba2});','渐变背景'],
+        ['center','display: grid;\nplace-items: center;','居中布局'],
+        ['color','color: ${1:#333};','文字颜色']
+      ]
+    };
+    Object.keys(SNIPS).forEach(function(lang){
+      monaco.languages.registerCompletionItemProvider(lang, {
+        provideCompletionItems: function(model, position){
+          var word = model.getWordUntilPosition(position);
+          var range = { startLineNumber:position.lineNumber, endLineNumber:position.lineNumber, startColumn:word.startColumn, endColumn:word.endColumn };
+          return { suggestions: SNIPS[lang].map(function(s){
+            return {
+              label: s[0],
+              kind: monaco.languages.CompletionItemKind.Snippet,
+              insertText: s[1],
+              insertTextRules: monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
+              detail: s[2],
+              documentation: s[2],
+              range: range
+            };
+          })};
+        }
+      });
+    });
   }
 
   function initEditor(){
@@ -1209,8 +1552,9 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     initDivider();
     renderPreview('full');
     applySettings();
-    if(shared){ save(); setStatus('已加载朋友分享的作品'); showToast('🔗 已载入分享的作品'); }
+    if(shared){ save(); setStatus('已加载朋友分享的作品'); setTimeout(function(){ showShowcase(pendingShareData); }, 600); }
     else if(restored) setStatus('已恢复上次的作品');
+    checkBackupReminder();
 
     $('workSelect').addEventListener('change', function(){ switchWork(this.value); });
     $('newWorkBtn').addEventListener('click', function(){ newWork(); });
@@ -1246,7 +1590,21 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     var moreItems = $('moreMenu').querySelectorAll('.iconbtn');
     for(var mi=0;mi<moreItems.length;mi++) moreItems[mi].addEventListener('click', function(){ $('moreMenu').classList.remove('open'); });
     $('learnBtn').addEventListener('click', openLearn);
+    $('libBtn').addEventListener('click', openLib);
+    $('showcaseEdit').addEventListener('click', function(){
+      closeModal('showcaseOverlay');
+      renderPreview('full');
+      switchTab('html');
+      setStatus('已打开分享作品，可继续修改');
+      showToast('✏️ 已打开编辑器，随便改！');
+    });
     $('helpBtn').addEventListener('click', function(){ openModal('helpOverlay'); });
+    // 作品侧边栏
+    $('wsToggle').addEventListener('click', function(){ toggleSidebar(false); });
+    $('wsShowTab').addEventListener('click', function(){ toggleSidebar(true); });
+    $('wsSearch').addEventListener('input', renderSidebar);
+    $('wsSortRecent').addEventListener('click', function(){ setWsSort('recent'); });
+    $('wsSortFav').addEventListener('click', function(){ setWsSort('fav'); });
     var lctabs=document.querySelectorAll('.lc-tab');
     for(var lt=0;lt<lctabs.length;lt++){
       lctabs[lt].addEventListener('click', function(){ switchLcTab(this.getAttribute('data-lctab')); });
