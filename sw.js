@@ -1,5 +1,5 @@
 /* LiveCoder Service Worker — 离线可用 */
-var CACHE = 'livecoder-v8';
+var CACHE = 'livecoder-v9';
 var ASSETS = [
   './',
   './index.html',
