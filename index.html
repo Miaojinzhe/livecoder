@@ -10833,15 +10833,22 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 </div>
 
 <div class="overlay" id="aiOverlay">
-  <div class="modal" style="max-width:640px">
-    <h2>🤖 AI 编程小助手 <button class="modal-x" data-close="aiOverlay">✕</button></h2>
+  <div class="modal" style="max-width:680px">
+    <h2>🤖 编程小助手 <button class="modal-x" data-close="aiOverlay">✕</button></h2>
     <div class="modal-body">
-      <p class="ai-note">选中编辑器里的代码（没选就发送当前标签全部代码），然后问 AI。API 密钥只保存在你这台设备的浏览器里，不会上传到任何第三方服务器（除了你填的 AI 服务）。</p>
-      <div class="ai-row"><label>API 地址</label><input id="aiEndpoint" placeholder="https://api.openai.com/v1/chat/completions"></div>
-      <div class="ai-row"><label>API 密钥（Key）</label><input id="aiKey" type="password" placeholder="sk-…"></div>
-      <div class="ai-row"><label>模型</label><input id="aiModel" placeholder="gpt-4o-mini"></div>
-      <div class="ai-row"><label>你想让 AI 做什么</label>
-        <textarea id="aiPrompt" placeholder="例如：用大白话解释这段代码 / 帮我加个按钮 / 哪里写错了？"></textarea>
+      <p class="ai-note">选中编辑器里的代码（没选就分析当前标签全部代码）。<b>🛠 离线助教不用联网、不用 Key，打开就能用</b>；想要更聪明的回答，也可以切到 🌐 在线 AI 填上自己的 Key。</p>
+      <div class="sync-btns" style="margin-bottom:12px">
+        <button class="mbtn primary" id="aiModeOffline">🛠 离线助教（免费）</button>
+        <button class="mbtn" id="aiModeOnline">🌐 在线 AI（需 Key）</button>
+      </div>
+      <div id="aiOnlineFields" style="display:none">
+        <div class="ai-row"><label>API 地址</label><input id="aiEndpoint" placeholder="https://api.openai.com/v1/chat/completions"></div>
+        <div class="ai-row"><label>API 密钥（Key）</label><input id="aiKey" type="password" placeholder="sk-…"></div>
+        <div class="ai-row"><label>模型</label><input id="aiModel" placeholder="gpt-4o-mini"></div>
+        <p class="ai-note">密钥只保存在你这台设备的浏览器里。国内直连 OpenAI 通常不通，可换兼容接口。</p>
+      </div>
+      <div class="ai-row"><label>你想让小助手做什么 / 想问什么</label>
+        <textarea id="aiPrompt" placeholder="例如：怎么加个按钮？/ 用大白话解释这段代码 / 哪里写错了？"></textarea>
       </div>
       <div class="sync-btns">
         <button class="mbtn primary" data-mode="explain">💬 解释代码</button>
@@ -10849,8 +10856,8 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
         <button class="mbtn" data-mode="improve">✨ 改进建议</button>
         <button class="mbtn" data-mode="custom">🚀 按我的要求改</button>
       </div>
-      <div class="ai-row" style="margin-top:14px"><label>AI 的回答</label><div class="ai-result" id="aiResult">还没有提问。上面选一个按钮开始吧。</div></div>
-      <p class="ai-note">小提示：国内网络直连 OpenAI 可能不通，可以换成支持 OpenAI 格式的其他服务地址；密钥别发给别人。</p>
+      <div class="ai-row" style="margin-top:14px"><label>小助手的回答</label><div class="ai-result" id="aiResult">还没有提问。上面选一个按钮开始吧。</div></div>
+      <p class="ai-note" id="aiModeHint">🛠 当前：离线助教。基于内置规则分析代码，不用联网，回答快但不如真 AI 灵活。</p>
     </div>
     <div class="modal-foot">
       <button class="mbtn" id="aiCopyBtn" style="float:left">📋 复制回答</button>
@@ -12704,9 +12711,9 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     });
   }
 
-  /* ---------- 🤖 AI 编程小助手 ---------- */
+  /* ---------- 🤖 编程小助手（内置离线规则大脑 + 可选在线 AI） ---------- */
   var AI_KEY = 'livecoder.ai.v1';
-  var aiCfg = {endpoint:'https://api.openai.com/v1/chat/completions', key:'', model:'gpt-4o-mini'};
+  var aiCfg = {endpoint:'https://api.openai.com/v1/chat/completions', key:'', model:'gpt-4o-mini', mode:'offline'};
   function loadAI(){
     try{ var d = JSON.parse(localStorage.getItem(AI_KEY)); if(d) for(var k in aiCfg) if(typeof d[k] === 'string') aiCfg[k] = d[k]; }catch(e){}
   }
@@ -12723,12 +12730,225 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     }
     return String(code||'').slice(0, 12000);
   }
+
+  /* --- 离线大脑：知识库 --- */
+  var LC_HTML_TAGS = {
+    html:'网页的根元素，整个页面都写在它里面', head:'网页的“头部”，放标题、样式等浏览器不直接显示的内容',
+    body:'网页的“身体”，所有能看到的内容都放这里', title:'浏览器标签栏上显示的标题',
+    meta:'网页的元信息，比如手机适配、字符编码', link:'引入外部资源，比如 CSS 文件或图标',
+    style:'在这里写 CSS 样式', script:'在这里写 JavaScript 代码',
+    h1:'一级大标题', h2:'二级标题', h3:'三级标题', h4:'四级标题', h5:'五级标题', h6:'六级标题',
+    p:'一段文字（段落）', br:'换行', hr:'一条横线', div:'一个透明的盒子，用来把内容分组',
+    span:'一小段文字的容器，通常放在一行里', a:'链接，点它会跳转到别的网页', img:'显示一张图片',
+    button:'一个按钮，通常配合点击事件使用', input:'输入框，可以让用户打字', textarea:'多行输入框',
+    select:'下拉选择框', ul:'无序列表（前面是圆点）', ol:'有序列表（前面是数字）', li:'列表里的一项',
+    table:'表格', tr:'表格的一行', td:'表格的一个格子', th:'表头格子',
+    canvas:'一块画布，可以用代码画图、做游戏', video:'视频', audio:'音频',
+    strong:'加粗文字', em:'斜体文字', label:'给输入框配的文字说明', form:'表单，用来收集用户输入'
+  };
+  var LC_CSS_PROPS = {
+    color:'文字颜色', background:'背景', 'background-color':'背景颜色',
+    'font-size':'字体大小', 'font-family':'字体', 'font-weight':'字体粗细',
+    margin:'外边距（元素外面的空白）', padding:'内边距（元素里面的空白）',
+    width:'宽度', height:'高度', border:'边框', 'border-radius':'圆角',
+    display:'显示方式（flex 可以做弹性布局，none 是隐藏）',
+    'text-align':'文字对齐方式', cursor:'鼠标样式（pointer 表示可以点）',
+    transition:'过渡动画效果', transform:'变形（旋转、缩放、移动）',
+    opacity:'透明度（0 全透明，1 完全不透明）', position:'定位方式',
+    top:'距离顶部', left:'距离左边', 'box-shadow':'阴影', 'line-height':'行高',
+    'flex-direction':'flex 排列方向', 'justify-content':'flex 水平对齐', 'align-items':'flex 垂直对齐',
+    'max-width':'最大宽度', 'min-height':'最小高度', overflow:'内容超出时怎么处理'
+  };
+  var LC_JS_WORDS = [
+    {re:/^\s*(var|let|const)\s+([A-Za-z_$][\w$]*)\s*=\s*(.*)$/, fn:function(m){ return '定义了一个变量「'+m[2]+'」，'+(m[3]?'初始值是：'+m[3].slice(0,40):'还没赋值'); }},
+    {re:/^\s*function\s+([A-Za-z_$][\w$]*)\s*\(([^)]*)\)/, fn:function(m){ return '定义了一个函数「'+m[1]+'」（参数：'+(m[2]||'无')+'），调用它就会执行里面的代码'; }},
+    {re:/^\s*if\s*\((.*)\)/, fn:function(m){ return '如果「'+m[1].slice(0,50)+'」这个条件成立，就执行大括号里的代码'; }},
+    {re:/^\s*else\b/, fn:function(){ return '否则（上面的条件不成立时），执行这里的代码'; }},
+    {re:/^\s*for\s*\((.*)\)/, fn:function(m){ return '循环：'+m[1].slice(0,60)+'。大括号里的代码会重复执行'; }},
+    {re:/^\s*while\s*\((.*)\)/, fn:function(m){ return '当「'+m[1].slice(0,50)+'」成立时，一直重复执行大括号里的代码'; }},
+    {re:/console\.log\s*\(/, fn:function(){ return '在控制台打印一句话，方便你调试（按 F12 打开控制台能看到）'; }},
+    {re:/alert\s*\(/, fn:function(){ return '弹出一个小窗口显示信息'; }},
+    {re:/document\.getElementById\s*\(\s*['"]([^'"]+)['"]/, fn:function(m){ return '找到网页里 id 是「'+m[1]+'」的那个元素'; }},
+    {re:/document\.querySelector(All)?\s*\(/, fn:function(){ return '按 CSS 选择器找到网页里的元素'; }},
+    {re:/addEventListener\s*\(\s*['"]([^'"]+)['"]/, fn:function(m){ return '给元素绑定「'+m[1]+'」事件，事件发生时运行指定的函数'; }},
+    {re:/\.innerHTML\s*=/, fn:function(){ return '替换元素里面的内容（可以包含新的 HTML 标签）'; }},
+    {re:/\.textContent\s*=/, fn:function(){ return '只替换元素里的文字（不会解析标签）'; }},
+    {re:/\.style\.([A-Za-z]+)\s*=/, fn:function(m){ return '修改元素的样式：'+m[1]; }},
+    {re:/^\s*return\b/, fn:function(){ return '把结果返回给调用函数的地方，并结束这个函数'; }},
+    {re:/Math\.random\s*\(/, fn:function(){ return '产生一个 0 到 1 之间的随机小数'; }},
+    {re:/new Date\s*\(/, fn:function(){ return '获取当前的日期和时间'; }},
+    {re:/setInterval\s*\(/, fn:function(){ return '设定一个定时器，每隔一段时间就执行一次'; }},
+    {re:/setTimeout\s*\(/, fn:function(){ return '设定一个定时器，等一段时间后才执行一次'; }},
+    {re:/parseInt\s*\(|parseFloat\s*\(/, fn:function(){ return '把文字转换成数字'; }},
+    {re:/^\s*\/\//, fn:function(){ return '这是一行注释，只是给人看的说明，电脑会忽略它'; }},
+    {re:/^\s*\/\*/, fn:function(){ return '这是多行注释，电脑会忽略里面的内容'; }}
+  ];
+
+  function lcExplainLine(line, lang){
+    if(/^\/\//.test(line)) return '这是一行注释——给人看的说明，电脑会跳过它';
+    if(/^\/\*/.test(line)) return '这是多行注释的开始，里面的内容电脑不会执行';
+    var m = line.match(/^<\/?([a-zA-Z][\w-]*)/);
+    if(m){
+      var tag = m[1].toLowerCase();
+      var desc = LC_HTML_TAGS[tag] || ('一个叫 <'+tag+'> 的标签');
+      var close = /^<\//.test(line) ? '（这是结束标签，表示这块内容到这里为止）' : '';
+      var extra = '';
+      var idm = line.match(/id\s*=\s*['"]([^'"]+)['"]/);
+      var clm = line.match(/class\s*=\s*['"]([^'"]+)['"]/);
+      if(idm) extra += '，它的编号 id 是「'+idm[1]+'」（JS 里可以用它找到这个元素）';
+      if(clm) extra += '，属于样式类「'+clm[1]+'」';
+      if(/onclick\s*=/.test(line)) extra += '，点它时会运行指定的 JS 代码';
+      return '<'+tag+'>：'+desc+close+extra+'。';
+    }
+    var pm = line.match(/^([a-z-]+)\s*:\s*([^;]+)/);
+    if(pm && LC_CSS_PROPS[pm[1]]) return '把 '+LC_CSS_PROPS[pm[1]]+' 设置成 '+pm[2].trim()+'。';
+    if(lang === 'css' && /^[.#]?[\w-]+(\s+[\w-]+)*\s*\{$/.test(line))
+      return '这是一段样式规则，大括号里的样式会作用到「'+line.replace(/\s*\{$/,'').trim()+'」这些元素上。';
+    for(var k=0;k<LC_JS_WORDS.length;k++){
+      var mm = line.match(LC_JS_WORDS[k].re);
+      if(mm) return LC_JS_WORDS[k].fn(mm);
+    }
+    if(line === '{') return '大括号：一段代码的开始';
+    if(line === '}') return '大括号：一段代码的结束';
+    return null;
+  }
+
+  function lcExplain(code, lang){
+    var lines = code.split(/\r?\n/), out = [], n = 0;
+    for(var i=0;i<lines.length && n<60;i++){
+      var line = lines[i].trim();
+      if(!line) continue;
+      var ex = lcExplainLine(line, lang);
+      if(ex){ out.push((i+1)+'. '+ex); n++; }
+    }
+    if(!out.length) return '这段代码里没有找到我能看懂的内容。你可以选中具体的一行再问我，或者把代码写全一点。';
+    return '下面是我逐行看懂的内容（只列了有内容的行）：\n\n'+out.join('\n')+'\n\n💡 这是内置的离线讲解，按常见写法分析。想更详细可以点「🌐 在线 AI」换成真 AI。';
+  }
+
+  function lcFix(code, lang){
+    var issues = [];
+    var lines = code.split(/\r?\n/);
+    function add(line, title, detail){ issues.push({line:line, title:title, detail:detail}); }
+    var inComment = false;
+    for(var i=0;i<lines.length;i++){
+      var l = lines[i];
+      if(!inComment && /\/\*/.test(l) && !/\*\//.test(l)) inComment = true;
+      if(inComment){ if(/\*\//.test(l)) inComment = false; continue; }
+      if(lang === 'js'){
+        if(/^\s*(if|while)\s*\(\s*[A-Za-z_$][\w$]*\s*=\s*[^=]/.test(l))
+          add(i+1,'条件里用了 = 而不是 ==','判断相等要写两个等号 ==，一个等号是“赋值”。');
+        if(/^\s*(var|let|const)\s+[A-Za-z_$][\w$]*\s*=\s*(;|$)/.test(l))
+          add(i+1,'变量赋值是空的','等号右边要有值，比如 var x = 1;');
+        if(/^\s*else\b/.test(l)){
+          var prev = lines.slice(Math.max(0,i-10),i).join(' ');
+          if(!/if\s*\(/.test(prev)) add(i+1,'else 找不到对应的 if','else 必须紧跟在 if 的大括号后面。');
+        }
+      }
+    }
+    if(lang === 'js'){
+      var st = code.replace(/\/\*[\s\S]*?\*\//g,'').replace(/\/\/[^\n]*/g,'')
+                   .replace(/'(?:\\.|[^'\\])*'/g,"''").replace(/"(?:\\.|[^"\\])*"/g,'""')
+                   .replace(/`(?:\\.|[^`\\])*`/g,'``');
+      var ob=(st.match(/\{/g)||[]).length, cb=(st.match(/\}/g)||[]).length;
+      if(ob!==cb) add(0,'大括号 { } 不成对','开了 '+ob+' 个 {，关了 '+cb+' 个 }。检查是不是少写或多写了一个 }。');
+      var op=(st.match(/\(/g)||[]).length, cp=(st.match(/\)/g)||[]).length;
+      if(op!==cp) add(0,'小括号 ( ) 不成对','开了 '+op+' 个 (，关了 '+cp+' 个 )。');
+      var ids=[], idm, idRe=/getElementById\s*\(\s*['"]([^'"]+)['"]/g;
+      while((idm=idRe.exec(code))) ids.push(idm[1]);
+      if(ids.length){
+        var html = (state && state.html) || '';
+        var missing = ids.filter(function(id){ return html.indexOf('id="'+id+'"')<0 && html.indexOf("id='"+id+"'")<0; });
+        if(missing.length) add(0,'找不到页面元素','代码里找 id 为「'+missing.join('、')+'」的元素，但 HTML 里没有这个 id。检查拼写，或先在 HTML 里写 <div id="'+missing[0]+'">内容</div>。');
+      }
+      var fns={}, fm, fnRe=/function\s+([A-Za-z_$][\w$]*)/g;
+      while((fm=fnRe.exec(code))) fns[fm[1]]=1;
+      var calls={}, cm, callRe=/onclick\s*=\s*['"]([A-Za-z_$][\w$]*)\s*\(/g;
+      while((cm=callRe.exec((state&&state.html)||''))) calls[cm[1]]=1;
+      var undef=Object.keys(calls).filter(function(f){ return !fns[f] && !/^(alert|console|prompt|confirm)$/.test(f); });
+      if(undef.length) add(0,'点击的函数没定义','HTML 里 onclick 调用了「'+undef.join('、')+'」，但 JS 里没有 function '+undef[0]+'() 这个函数。');
+    }
+    if(lang === 'css'){
+      var cob=(code.match(/\{/g)||[]).length, ccb=(code.match(/\}/g)||[]).length;
+      if(cob!==ccb) add(0,'大括号 { } 不成对','CSS 里开了 '+cob+' 个 {，关了 '+ccb+' 个 }。');
+      var bad=lines.filter(function(l){ return /^\s*[a-z-]+\s*$/.test(l) && !/[\{\}:]/.test(l); });
+      if(bad.length) add(0,'样式属性可能少了冒号','「'+bad[0].trim()+'」这行看起来像样式属性，但没写冒号，正确写法是 属性: 值;');
+    }
+    if(lang === 'html'){
+      var tags=['div','p','span','button','h1','h2','h3','ul','ol','li','style','table','tr','td'];
+      tags.forEach(function(tag){
+        var open=(code.match(new RegExp('<'+tag+'(?:\\s|>)','gi'))||[]).length;
+        var close=(code.match(new RegExp('</'+tag+'>','gi'))||[]).length;
+        if(open>close) add(0,'标签可能没关','< '+tag+' > 开了 '+open+' 次，</'+tag+'> 只有 '+close+' 次，检查是不是漏写了结束标签。');
+      });
+      if(code.indexOf('<script')>=0 && code.indexOf('<\/script>')<0)
+        add(0,'script 没关','写了 <script> 但没写 <\/script>，JS 代码会跑不起来。');
+    }
+    if(!issues.length) return '🔍 我用内置规则检查了当前代码，没发现这些常见问题：\n• 括号/标签不成对\n• if 里把 == 写成 =\n• 找不到页面元素（id 对不上）\n• onclick 调用了不存在的函数\n\n⚠️ 离线检查只能发现常见错误。如果代码还是不对，可能是逻辑问题——试试「🌐 在线 AI」或把报错信息告诉我。';
+    var out='🔍 我发现 '+issues.length+' 个可能的问题：\n\n';
+    issues.forEach(function(x,i){ out+=(i+1)+'. '+(x.line?'第'+x.line+'行：':'')+x.title+'\n   '+x.detail+'\n\n'; });
+    return out+'💡 上面只是常见写法检查，不一定全对。改完再运行一下试试。';
+  }
+
+  function lcImprove(code, lang){
+    var tips=[];
+    var html=(state&&state.html)||'', css=(state&&state.css)||'', js=(state&&state.js)||'';
+    if(html.indexOf('viewport')<0) tips.push('📱 加上手机适配：在 <head> 里写 <meta name="viewport" content="width=device-width, initial-scale=1">，不然手机上字会很小。');
+    if(!/\b(style|class)\s*=/.test(html) && !css.trim()) tips.push('🎨 还没写样式。可以在「CSS」标签里加 body{background:#f5f5f7;} 让页面好看一些。');
+    if(html.indexOf('<img')>=0 && !/alt\s*=/.test(html)) tips.push('🖼 图片最好加上 alt="说明"，加载不出来时也能知道是什么，对视力不好的朋友更友好。');
+    if(/style\s*=/.test(html)) tips.push('🧹 有写在标签里的样式（style="…"）。建议挪到「CSS」标签里统一管理，改起来更方便。');
+    if(/<button/.test(html) && !/type\s*=/.test(html)) tips.push('🔘 按钮可以加 type="button"，避免在不该提交表单时触发提交。');
+    if(/alert\s*\(/.test(js)) tips.push('💬 用了 alert 弹窗。想更美观，可以改成在页面上放一个 <div id="msg">，再用 innerHTML 显示提示。');
+    if(/\bvar\s/.test(js)) tips.push('✨ 现代 JS 更推荐用 let 或 const 代替 var，不容易出奇怪的问题。');
+    if(js.trim() && js.indexOf('//')<0 && js.indexOf('/*')<0) tips.push('📝 加点注释吧！用 // 写一句话说明这段代码干什么，一个月后自己还能看懂。');
+    if(!/addEventListener|\bonclick\s*=/.test(html+js)) tips.push('👆 还没有点击事件。可以试 <button id="btn">点我</button>，再在 JS 里写 document.getElementById("btn").onclick=function(){…};');
+    if(lang==='css' && /!important/.test(code)) tips.push('⚠ 用了 !important。它虽然能强制生效，但会让后面的样式很难覆盖，尽量少用。');
+    var out='✨ 我根据代码给了几条改进建议（离线版，按常见最佳实践生成）：\n\n';
+    if(!tips.length) out+='基础项都做得不错！继续保持。\n';
+    else tips.forEach(function(t,i){ out+=(i+1)+'. '+t+'\n\n'; });
+    return out+'💡 想要更个性化、更具体的建议，可以切到「🌐 在线 AI」填自己的 Key。';
+  }
+
+  var LC_FAQ = [
+    {k:/按钮|button|点击/, t:'加一个按钮', c:'HTML：\n<button onclick="sayHi()">点我</button>\n\nJS：\nfunction sayHi(){ alert("你好！"); }\n\n想改变页面文字，把 alert 换成：\ndocument.getElementById("demo").textContent="你好！";'},
+    {k:/改文字|改字|修改文字|text/, t:'改文字', c:'HTML：\n<p id="demo">原来的文字</p>\n\nJS：\ndocument.getElementById("demo").textContent = "新文字";'},
+    {k:/颜色|color|背景/, t:'改颜色', c:'CSS：\nbody { background: #f5f5f7; color: #333; }\n\nJS 动态改：\ndocument.body.style.background = "#ff9500";'},
+    {k:/循环|for|重复/, t:'循环', c:'JS：\nfor (var i = 0; i < 5; i++) {\n  console.log("第 " + i + " 次");\n}'},
+    {k:/随机|random|骰子/, t:'随机数', c:'JS：\nvar n = Math.floor(Math.random() * 10) + 1; // 1~10 的随机整数\nconsole.log(n);'},
+    {k:/图片|img|image/, t:'放图片', c:'HTML：\n<img src="图片网址.jpg" alt="图片说明" width="200">\n\n本地图片可以用下面的「🖼 拖图片」功能直接插进来。'},
+    {k:/计时|定时|倒计时|interval/, t:'计时器', c:'JS：\nvar n = 10;\nvar timer = setInterval(function(){\n  n--;\n  document.getElementById("demo").textContent = n;\n  if(n <= 0) clearInterval(timer);\n}, 1000);'},
+    {k:/输入|input|表单/, t:'读输入框', c:'HTML：\n<input id="name" placeholder="输入名字">\n<button onclick="go()">确定</button>\n<p id="out"></p>\n\nJS：\nfunction go(){\n  var v = document.getElementById("name").value;\n  document.getElementById("out").textContent = "你好，" + v;\n}'},
+    {k:/报错|错误|不对|出错|bug/, t:'找错', c:'按 F12 打开控制台看红色报错，最常见的几种：\n• xxx is not defined → 变量/函数名字写错或没定义\n• Unexpected token → 多了或少了括号、引号\n• Cannot read properties of null → 找不到元素，检查 id 是否一致\n\n也可以点上面的「🐛 找错改错」让我检查一下。'},
+    {k:/函数|function/, t:'函数', c:'JS：\nfunction add(a, b){\n  return a + b;\n}\nconsole.log(add(1, 2)); // 3'},
+    {k:/数组|array|列表/, t:'数组', c:'JS：\nvar arr = ["苹果", "香蕉", "橘子"];\nconsole.log(arr[0]); // 第一个\narr.push("葡萄"); // 加一个'},
+    {k:/居中|center/, t:'居中', c:'CSS：\n.box { text-align: center; }\n\n整个页面上下左右居中：\nbody { display:flex; align-items:center; justify-content:center; min-height:100vh; }'}
+  ];
+
+  function lcCustom(q){
+    if(!q) return '你想让我帮你做什么？比如直接问「怎么加个按钮」「怎么居中」「怎么产生随机数」，我会给你现成的代码。\n\n也可以选中一段代码后点「💬 解释代码」或「🐛 找错改错」。';
+    var hits=LC_FAQ.filter(function(x){ return x.k.test(q); });
+    if(!hits.length) return '这个问题我内置的离线规则没想到 😅。你可以：\n1. 换个说法试试，比如「按钮」「颜色」「循环」「随机数」「居中」；\n2. 选中代码点「💬 解释代码」或「🐛 找错改错」；\n3. 想问更自由的，切到「🌐 在线 AI」填自己的 Key。';
+    var out='🛠 离线小助手根据你的问题，找到 '+hits.length+' 条相关内容：\n\n';
+    hits.slice(0,3).forEach(function(x,i){ out+=(i+1)+'. '+x.t+'\n'+x.c+'\n\n'; });
+    return out+'💡 这些是离线内置的常用代码，直接复制就能用。';
+  }
+
+  function aiSetMode(mode){
+    aiCfg.mode = mode;
+    saveAI();
+    $('aiOnlineFields').style.display = (mode==='online') ? '' : 'none';
+    $('aiModeOffline').className = (mode==='offline') ? 'mbtn primary' : 'mbtn';
+    $('aiModeOnline').className = (mode==='online') ? 'mbtn primary' : 'mbtn';
+    $('aiModeHint').textContent = (mode==='offline')
+      ? '🛠 当前：离线助教。不用联网、不用 Key，打开就能用。'
+      : '🌐 当前：在线 AI。需要填 API Key，回答更聪明。';
+  }
   function openAI(){
     loadAI();
     $('aiEndpoint').value = aiCfg.endpoint;
     $('aiKey').value = aiCfg.key;
     $('aiModel').value = aiCfg.model;
     $('aiResult').textContent = '还没有提问。上面选一个按钮开始吧。';
+    aiSetMode(aiCfg.mode || 'offline');
     openModal('aiOverlay');
   }
   function aiSaveFields(){
@@ -12739,8 +12959,20 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   }
   function aiSend(mode){
     aiSaveFields();
-    if(!aiCfg.key){ alert('请先填 API 密钥（Key）'); return; }
-    var code = selectedCode();
+    if(aiCfg.mode === 'offline'){
+      var code = selectedCode();
+      var q = ($('aiPrompt').value||'').trim();
+      var ans;
+      if(mode==='explain') ans = lcExplain(code, state.tab);
+      else if(mode==='fix') ans = lcFix(code, state.tab);
+      else if(mode==='improve') ans = lcImprove(code, state.tab);
+      else ans = lcCustom(q);
+      $('aiResult').textContent = ans;
+      setStatus('🛠 离线助教分析完成');
+      return;
+    }
+    if(!aiCfg.key){ alert('请先填 API 密钥（Key），或切回「离线助教」'); return; }
+    var code2 = selectedCode();
     var prompt = ($('aiPrompt').value||'').trim();
     var sys = {
       explain:'你是编程老师，用大白话、有趣的比喻解释代码，讲每一行的作用。用中文回答。',
@@ -12748,7 +12980,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       improve:'你是前端老师，给出让这个作品更好看的改进建议和具体代码示例。用中文回答。',
       custom:'你是编程助手，严格按用户要求修改代码，返回完整可运行的 HTML/CSS/JS 代码，并用中文说明改了什么。'
     }[mode] || '你是编程助手，用中文回答。';
-    var user = (prompt ? prompt + '\n\n' : '') + '当前语言：' + state.tab + '\n代码如下：\n```\n' + code + '\n```';
+    var user = (prompt ? prompt + '\n\n' : '') + '当前语言：' + state.tab + '\n代码如下：\n```\n' + code2 + '\n```';
     $('aiResult').textContent = '🤖 AI 正在思考…';
     setStatus('🤖 正在请求 AI…');
     fetch(aiCfg.endpoint, {
@@ -13010,6 +13242,8 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     var mbtns = document.querySelectorAll('#magicBar button');
     for(var mb=0; mb<mbtns.length; mb++) mbtns[mb].addEventListener('click', function(){ magicInsert(this.getAttribute('data-ins')); });
     $('aiBtn').addEventListener('click', openAI);
+    $('aiModeOffline').addEventListener('click', function(){ aiSetMode('offline'); });
+    $('aiModeOnline').addEventListener('click', function(){ aiSetMode('online'); });
     var aiBtns = document.querySelectorAll('#aiOverlay [data-mode]');
     for(var ab=0; ab<aiBtns.length; ab++) aiBtns[ab].addEventListener('click', function(){ aiSend(this.getAttribute('data-mode')); });
     $('aiCopyBtn').addEventListener('click', function(){
