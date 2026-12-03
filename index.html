@@ -39,6 +39,7 @@ select:hover{border-color:var(--line)}
 .more-wrap{position:relative;flex:0 0 auto}
 .more-menu{display:none;position:absolute;top:calc(100% + 6px);right:0;z-index:40;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:8px;min-width:250px}
 .more-menu.open{display:block}
+body.focus-mode .adv-only{display:none !important}
 .more-title{font-size:10px;color:var(--dim);font-weight:600;letter-spacing:.5px;padding:8px 8px 4px}
 .more-grid{display:flex;flex-wrap:wrap;gap:2px}
 .more-grid .iconbtn{width:auto;min-width:56px;height:52px;flex:1 1 56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px;border-radius:9px}
@@ -10478,23 +10479,40 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   <div class="actions">
     <select id="workSelect" title="切换作品"></select>
     <button id="newWorkBtn" class="iconbtn" title="新建作品"><span class="ico">➕</span><span class="lbl">新建</span></button>
-    <button id="deleteWorkQuickBtn" class="iconbtn danger" title="删除当前作品"><span class="ico">🗑</span><span class="lbl">删除</span></button>
     <select id="templateSelect" title="加载示例模板"></select>
+    <button id="sendFriendBtn" class="iconbtn primary" title="打包成单个网页文件，发给朋友双击就能用"><span class="ico">📮</span><span class="lbl">发朋友</span></button>
     <span class="sep"></span>
     <button id="runBtn" class="iconbtn primary" title="刷新预览 (Ctrl+Enter)"><span class="ico">⟳</span><span class="lbl">运行</span></button>
-    <button id="historyBtn" class="iconbtn" title="查看版本历史"><span class="ico">🕐</span><span class="lbl">历史</span></button>
     <button id="learnBtn" class="iconbtn primary" title="零基础学编程"><span class="ico">🎓</span><span class="lbl">学习</span></button>
-    <button id="shareBtn" class="iconbtn primary" title="复制作品分享链接"><span class="ico">🔗</span><span class="lbl">分享</span></button>
-    <button id="cloudBtn" class="iconbtn primary" title="☁️ 自动云同步（手机电脑实时同步）"><span class="ico">☁️</span><span class="lbl">云同步</span></button>
-    <button id="syncBtn" class="iconbtn" title="手机电脑作品同步（同步码）"><span class="ico">🔑</span><span class="lbl">同步</span></button>
-    <button id="libBtn" class="iconbtn" title="一键引入常用库"><span class="ico">🧩</span><span class="lbl">库</span></button>
-    <button id="helpBtn" class="iconbtn" title="新手帮助"><span class="ico">❓</span><span class="lbl">帮助</span></button>
-    <button id="cmdBtn" class="iconbtn" title="命令面板 (Ctrl+K)"><span class="ico">⌘</span><span class="lbl">命令</span></button>
-    <button id="aiBtn" class="iconbtn primary" title="AI 编程小助手"><span class="ico">🤖</span><span class="lbl">AI</span></button>
     <button id="mobileViewBtn" class="iconbtn mobile-only" title="切换编辑/预览"><span class="ico">📱</span><span class="lbl">视图</span></button>
+    <!-- 以下为高级功能，极简模式下收进「更多」 -->
+    <button id="deleteWorkQuickBtn" class="iconbtn danger adv-only" title="删除当前作品"><span class="ico">🗑</span><span class="lbl">删除</span></button>
+    <button id="historyBtn" class="iconbtn adv-only" title="查看版本历史"><span class="ico">🕐</span><span class="lbl">历史</span></button>
+    <button id="shareBtn" class="iconbtn primary adv-only" title="复制作品分享链接"><span class="ico">🔗</span><span class="lbl">分享</span></button>
+    <button id="cloudBtn" class="iconbtn primary adv-only" title="☁️ 自动云同步（手机电脑实时同步）"><span class="ico">☁️</span><span class="lbl">云同步</span></button>
+    <button id="syncBtn" class="iconbtn adv-only" title="手机电脑作品同步（同步码）"><span class="ico">🔑</span><span class="lbl">同步</span></button>
+    <button id="libBtn" class="iconbtn adv-only" title="一键引入常用库"><span class="ico">🧩</span><span class="lbl">库</span></button>
+    <button id="helpBtn" class="iconbtn adv-only" title="新手帮助"><span class="ico">❓</span><span class="lbl">帮助</span></button>
+    <button id="cmdBtn" class="iconbtn adv-only" title="命令面板 (Ctrl+K)"><span class="ico">⌘</span><span class="lbl">命令</span></button>
+    <button id="aiBtn" class="iconbtn primary adv-only" title="AI 编程小助手"><span class="ico">🤖</span><span class="lbl">AI</span></button>
     <div class="more-wrap">
       <button id="moreBtn" class="iconbtn" title="更多功能"><span class="ico">⋯</span><span class="lbl">更多</span></button>
       <div class="more-menu" id="moreMenu">
+        <div class="more-title">界面模式</div>
+        <div class="more-grid">
+          <button id="focusToggleBtn" class="iconbtn" title="在极简界面和完整界面之间切换"><span class="ico">🔧</span><span class="lbl">完整模式</span></button>
+        </div>
+        <div class="more-title">高级工具</div>
+        <div class="more-grid">
+          <button class="iconbtn" data-proxy="historyBtn"><span class="ico">🕐</span><span class="lbl">历史</span></button>
+          <button class="iconbtn" data-proxy="shareBtn"><span class="ico">🔗</span><span class="lbl">分享</span></button>
+          <button class="iconbtn" data-proxy="cloudBtn"><span class="ico">☁️</span><span class="lbl">云同步</span></button>
+          <button class="iconbtn" data-proxy="syncBtn"><span class="ico">🔑</span><span class="lbl">同步</span></button>
+          <button class="iconbtn" data-proxy="libBtn"><span class="ico">🧩</span><span class="lbl">库</span></button>
+          <button class="iconbtn" data-proxy="helpBtn"><span class="ico">❓</span><span class="lbl">帮助</span></button>
+          <button class="iconbtn" data-proxy="cmdBtn"><span class="ico">⌘</span><span class="lbl">命令</span></button>
+          <button class="iconbtn" data-proxy="aiBtn"><span class="ico">🤖</span><span class="lbl">AI</span></button>
+        </div>
         <div class="more-title">作品管理</div>
         <div class="more-grid">
           <button id="renameWorkBtn" class="iconbtn" title="重命名当前作品"><span class="ico">✏️</span><span class="lbl">重命名</span></button>
@@ -10894,6 +10912,20 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   var LS_KEY = 'livecoder.v2';
   var OLD_KEY = 'livecoder.v1';
   var SETTINGS_KEY = 'livecoder.settings.v2';
+  var FOCUS_KEY = 'livecoder.focus.v1';
+  var focusMode = true;
+  function loadFocus(){ try{ var _v=localStorage.getItem(FOCUS_KEY); if(_v!==null) focusMode=(_v==='1'); }catch(e){ focusMode=true; } }
+  function applyFocus(){
+    document.body.classList.toggle('focus-mode', focusMode);
+    var b=$('focusToggleBtn');
+    if(b){ b.querySelector('.ico').textContent = focusMode?'🔧':'✨'; b.querySelector('.lbl').textContent = focusMode?'完整模式':'极简模式'; }
+  }
+  function toggleFocus(){
+    focusMode=!focusMode;
+    try{ localStorage.setItem(FOCUS_KEY, focusMode?'1':'0'); }catch(e){}
+    applyFocus();
+    showToast(focusMode?'✨ 已切换到极简界面':'🔧 已显示全部功能');
+  }
 
   var TEMPLATES = {
     hello: {
@@ -12051,6 +12083,27 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     setStatus('已导出 HTML 文件');
   }
 
+  /* ---------- 📮 发朋友：打包成一个免联网、双击即用的单文件网页 ---------- */
+  function sendToFriend(){
+    save();
+    var w = currentWork();
+    var name = (w ? w.name : '我的作品').replace(/[\\/:*?"<>|]/g, '_');
+    // 作品里用到的库、图片都已在 state.html 中（库由「🧩 库」插入、图片由拖入转成 dataURL），
+    // 这里只把 HTML/CSS/JS 打成一个自包含的 .html 文件，朋友双击即可打开。
+    var doc = '<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width,initial-scale=1.0">\n<title>' + esc(name) + '</title>\n<style>\n' + state.css + '\n<\/style>\n<\/head>\n<body>\n' + state.html + '\n<script>\n' + state.js.replace(/<\/script/gi, '<\\/script') + '\n<\/script>\n<\/body>\n<\/html>';
+    var blob = new Blob([doc], {type:'text/html;charset=utf-8'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name + '.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+    setStatus('已打包：' + name + '.html（单文件，发给朋友双击就能打开）');
+    showToast('📮 已生成 ' + name + '.html，发给朋友双击即可');
+  }
+
   /* ---------- 作品备份：导出 / 导入全部作品 ---------- */
   function exportWorks(){
     save();
@@ -13041,6 +13094,8 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   function init(){
     fallbackEl = $('fallbackEditor');
     loadSettings();
+    loadFocus();
+    applyFocus();
     loadStep();
     var tsel = $('templateSelect');
     var ph = document.createElement('option');
@@ -13118,6 +13173,13 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     $('undoBtn').addEventListener('click', undoVersion);
     $('historyBtn').addEventListener('click', openHistory);
     $('shareBtn').addEventListener('click', shareWork);
+    $('focusToggleBtn').addEventListener('click', toggleFocus);
+    var _proxies = $('moreMenu').querySelectorAll('[data-proxy]');
+    for(var _pi=0; _pi<_proxies.length; _pi++) _proxies[_pi].addEventListener('click', function(){
+      var _t = $(this.getAttribute('data-proxy'));
+      if(_t) _t.click();
+    });
+    $('sendFriendBtn').addEventListener('click', sendToFriend);
     $('moreBtn').addEventListener('click', function(e){
       e.stopPropagation();
       $('moreMenu').classList.toggle('open');
