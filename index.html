@@ -135,6 +135,18 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
 .lc-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .lc-btns .mbtn{font-size:12px;padding:9px 15px}
 .lc-hint{font-size:12px;color:var(--yel);margin-top:10px;min-height:18px}
+/* 手把手课堂 */
+  .lc-step{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--panel2);transition:.2s}
+  .lc-step.cur{border-color:var(--acc);box-shadow:0 0 0 2px rgba(10,132,255,.12)}
+  .lc-step.done{opacity:.75}
+  .lc-step-h{display:flex;align-items:center;gap:9px;font-size:13px}
+  .lc-step-n{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex:none}
+  .lc-step.done .lc-step-n{background:#34c759}
+  .lc-step-tab{margin-left:auto;font:10px Consolas,monospace;color:var(--dim);background:var(--panel);padding:2px 7px;border-radius:5px}
+  .lc-step-d{font-size:13px;line-height:1.9;color:var(--fg);opacity:.92;margin:10px 0 0 33px}
+  .lc-step-d code{background:var(--panel);padding:1px 6px;border-radius:5px;font:12px Consolas,monospace;color:var(--yel)}
+  .lc-step-act{margin:10px 0 0 33px;display:flex;gap:8px;flex-wrap:wrap}
+  .lc-step-act .mbtn{font-size:12px;padding:8px 14px}
 /* 手册 */
 .lc-hand-group{margin-bottom:18px}
 .lc-hand-group h3{font-size:14px;color:var(--acc);margin:0 0 8px}
@@ -10570,6 +10582,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   <div class="modal lc-modal">
     <h2>🎓 编程学习中心 <button class="modal-x" data-close="learnOverlay">✕</button></h2>
     <div class="lc-tabs">
+      <button class="lc-tab" data-lctab="step">🪜 手把手</button>
       <button class="lc-tab active" data-lctab="quest">🧭 闯关学习</button>
       <button class="lc-tab" data-lctab="handbook">📖 速查手册</button>
       <button class="lc-tab" data-lctab="dict">🔤 大白话词典</button>
@@ -10583,8 +10596,8 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   <div class="modal">
     <h2>❓ 30 秒上手 <button class="modal-x" data-close="helpOverlay">✕</button></h2>
     <div class="modal-body">
-      <h3>① 零基础？先去学习中心 🎓</h3>
-      <p>完全没学过编程？点顶上的 <code>🎓 学习</code> 按钮，里面有<b>15 关互动教程</b>，从"你好世界"一路学到做出自己的作品，边学边改，进度自动保存。</p>
+      <h3>① 零基础？从「手把手课堂」开始 🪜</h3>
+      <p>点顶上的 <code>🎓 学习</code> 按钮，切到 <b>🪜 手把手</b> 标签——15 关大白话教程，每一步都用最简单的话讲解，还有「点我写上这一步」按钮，照着点就能过关。从"你好世界"一路学到做出自己的作品，进度自动保存。</p>
       <h3>② 这是什么</h3>
       <p>左边是<b>预览</b>，右边是<b>代码</b>。你在右边改动，左边立刻看到效果——这就是"实时可视化编程"。</p>
       <h3>② 怎么玩</h3>
@@ -10689,7 +10702,10 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     <h2 id="wizardTitle"></h2>
     <p id="wizardDesc"></p>
     <div class="wiz-dots" id="wizardDots"></div>
-    <button class="mbtn primary" id="wizardNext">下一步 →</button>
+    <div style="display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap">
+      <button class="mbtn" id="wizardStartLearn">🪜 我是零基础，从第一步教我</button>
+      <button class="mbtn primary" id="wizardNext">下一步 →</button>
+    </div>
   </div>
 </div>
 
@@ -12438,10 +12454,10 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 
   /* ---------- 🎬 首次使用向导 ---------- */
   var WIZ_STEPS=[
-    {ico:'👋',t:'欢迎来到 LiveCoder！',d:'这里可以一边写代码，一边立刻看到效果。跟着 3 步走，30 秒就会玩。'},
-    {ico:'🎨',t:'第 1 步：挑个示例',d:'顶部「选择示例新建…」里有 15 个好玩模板，点一个就能直接改。'},
-    {ico:'✏️',t:'第 2 步：改代码看预览',d:'右边改文字、数字、颜色，左边马上变。改坏了点「更多 → 重置」即可。'},
-    {ico:'🎉',t:'第 3 步：保存和分享',d:'作品自动存在浏览器里。点「🔗 分享」发链接给朋友，或点「☁️ 云同步」让手机电脑互通。'}
+    {ico:'👋',t:'欢迎来到 LiveCoder！',d:'这里可以一边写代码，一边立刻看到效果。<b>完全没学过编程？</b>点下面的「🪜 我是零基础」，我一步一步用大白话教你。'},
+    {ico:'🪜',t:'零基础？先从这里开始',d:'点顶部 <b>🎓 学习 → 🪜 手把手</b>，15 关大白话课堂，每步都有「点我写上这一步」，照着点就能过关。'},
+    {ico:'✏️',t:'想先自己玩？',d:'顶部「选择示例新建…」里有 15 个好玩模板，右边改文字、数字、颜色，左边马上变。改坏了点「↺」恢复。'},
+    {ico:'🎉',t:'作品怎么保存和分享',d:'作品自动存在浏览器里。点「🔗 分享」发链接给朋友，点「☁️ 云同步」让手机电脑互通。'}
   ];
   function wizardSeen(){ try{ return localStorage.getItem(WIZARD_KEY)==='1'; }catch(e){ return true; } }
   function showWizardIfNeeded(){
@@ -13094,7 +13110,14 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     $('pubOpenBtn').addEventListener('click', function(){ var v=$('pubLink').value; if(v) window.open(v,'_blank'); });
     $('viewClose').addEventListener('click', function(e){ e.preventDefault(); closeStandaloneView(); });
     $('viewOpenEdit').addEventListener('click', function(e){ e.preventDefault(); openViewInEditor(); });
-    $('wizardNext').addEventListener('click', wizardNext);
+    $('wizardStartLearn').addEventListener('click', function(){
+    $('wizardOverlay').classList.remove('show');
+    try{ localStorage.setItem(WIZARD_KEY,'1'); }catch(e){}
+    openLearn();
+    switchLcTab('step');
+    showToast('🪜 从第 1 步开始，照着点就能学会！');
+  });
+  $('wizardNext').addEventListener('click', wizardNext);
     // 拖图片 / 粘贴图片进作品
     document.addEventListener('dragover', function(e){ if(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) e.preventDefault(); });
     document.addEventListener('drop', function(e){
@@ -13256,6 +13279,168 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+
+  /* ---------- 🪜 手把手课堂（大白话一步一步） ---------- */
+  var STEPS = {
+    1:[
+      {t:'第 1 步 · 先认识"标签"', d:'网页就像一本<u>用文字写出来的书</u>。<code>&lt;h1&gt;</code> 和 <code>&lt;/h1&gt;</code> 是一对"括号"，告诉浏览器：中间的字是<b>大标题</b>。前面那个叫"开始标签"，带斜杠的叫"结束标签"，<b>必须成对出现</b>。', b:'👍 我懂了，下一步'},
+      {t:'第 2 步 · 把大标题改成你的名字', d:'现在预览里写着"点我修改文字"。我们要把它换成"你好世界"。做法：找到 <code>&lt;h1&gt;</code> 后面的那几个字，删掉，重新打上你想要的文字。<br><span style="color:var(--dim)">这一步不用写代码，直接用鼠标在右边代码区改就行。</span>', b:'✅ 我改好了，下一关去'},
+      {t:'第 3 步 · 立刻看到效果', d:'你每敲一个字，左边预览就<b>立刻跟着变</b>——这就是"实时预览"。改坏了没关系，点工具栏的 <code>↺</code> 就能恢复原样。', tab:'html', code:'<h1>你好世界</h1>\n<p>这就是你改出来的第一个网页！</p>', b:'✍️ 点我写上这一步'}
+    ],
+    2:[
+      {t:'第 1 步 · 标题有 6 个等级', d:'标题就像书的目录：<code>&lt;h1&gt;</code> 最大（章），<code>&lt;h6&gt;</code> 最小（小节）。<b>数字越小，字越大</b>。网页一般用 h1 当主标题。', b:'👍 懂了'},
+      {t:'第 2 步 · 照着 h3 的样子写 h5', d:'示例里已经有一个 <code>&lt;h3&gt;</code>。你在它下面新写一行，把数字 3 换成 5，中间写上"我是小标题"，最后别忘了 <code>&lt;/h5&gt;</code>。', b:'👍 写好了'},
+      {t:'第 3 步 · 看效果', d:'左边应该出现三行大小不一样的标题。点这一步按钮可以直接看到完整写法。', tab:'html', code:'<h1>大标题</h1>\n<h3>中标题</h3>\n<h5>我是小标题</h5>', b:'✍️ 点我写上这一步'}
+    ],
+    3:[
+      {t:'第 1 步 · 按钮是什么', d:'<code>&lt;button&gt;点我&lt;/button&gt;</code> 就是网页上的按钮。和标题一样，<b>标签成对</b>，中间的字显示在按钮上。现在它还只是个"好看的摆设"，点了没反应——第 11 关我们会让它动起来。', b:'👍 懂了'},
+      {t:'第 2 步 · 亲手放一个按钮', d:'在代码最后加一行：<code>&lt;button&gt;点我&lt;/button&gt;</code>。左边马上会多出一个按钮。', b:'👍 放好了'},
+      {t:'第 3 步 · 完整写法', d:'点按钮看完整代码。', tab:'html', code:'<h2>我的网页</h2>\n<p>下面来放个按钮：</p>\n<button>点我</button>', b:'✍️ 点我写上这一步'}
+    ],
+    4:[
+      {t:'第 1 步 · 图片标签很特别', d:'图片用 <code>&lt;img&gt;</code>，它<b>不需要结束标签</b>（因为图片里没内容）。地址写在 <code>src="..."</code> 引号里。', b:'👍 懂了'},
+      {t:'第 2 步 · alt 是给谁看的', d:'<code>alt="说明"</code> 是图片加载不出来时显示的文字，也给看不见图片的朋友用。<b>好习惯：每张图都写 alt</b>。', b:'👍 懂了'},
+      {t:'第 3 步 · 插入一张图片', d:'写一行 <code>&lt;img src="https://picsum.photos/300/200" alt="随机图"&gt;</code>，左边会出现一张随机图片。', tab:'html', code:'<h2>我的相册</h2>\n<p>下面放一张图片：</p>\n<img src="https://picsum.photos/300/200" alt="随机图">', b:'✍️ 点我写上这一步'}
+    ],
+    5:[
+      {t:'第 1 步 · 链接去哪里由 href 决定', d:'<code>&lt;a&gt;</code> 是链接，<code>href="网址"</code> 里写点击后要去的地方，中间的字是你能看到的文字。', b:'👍 懂了'},
+      {t:'第 2 步 · 做个去百度的链接', d:'试试写一整行：<code>&lt;a href="https://www.baidu.com"&gt;去百度&lt;/a&gt;</code>。点左边预览里的"去百度"就能跳转。', b:'👍 写好了'},
+      {t:'第 3 步 · 完整写法', d:'点按钮看完整代码。', tab:'html', code:'<h2>我的链接</h2>\n<p>点下面这个去百度：</p>\n<a href="https://www.baidu.com">去百度</a>', b:'✍️ 点我写上这一步'}
+    ],
+    6:[
+      {t:'第 1 步 · CSS 是网页的"装修"', d:'HTML 决定网页有什么，CSS 决定它们<b>长什么样</b>。CSS 的格式永远是：<code>属性 : 值 ;</code>——记住这个"冒号+分号"。', b:'👍 懂了'},
+      {t:'第 2 步 · 把字变红', d:'示例里 CSS 写着 <code>color: ;</code>，冒号后面是空的。在空位填上 <code>red</code>，变成 <code>color:red;</code>，左边字就变红了。', b:'👍 改好了'},
+      {t:'第 3 步 · 完整写法', d:'点按钮直接看效果。', tab:'css', code:'h1{\n  color:red;\n}', b:'✍️ 点我写上这一步'}
+    ],
+    7:[
+      {t:'第 1 步 · 字号用 px 衡量', d:'<code>font-size</code> 控制字的大小，<code>px</code> 是"像素"，屏幕上一个小点就是 1px。<b>数字越大字越大</b>。', b:'👍 懂了'},
+      {t:'第 2 步 · 把 16 改成 48', d:'示例里是 <code>font-size:16px;</code>，把 16 改成 48，字会明显变大。改完左边立刻能看到。', b:'👍 改好了'},
+      {t:'第 3 步 · 完整写法', d:'点按钮看完整代码。', tab:'css', code:'h1{\n  color:#007aff;\n  font-size:48px;\n}', b:'✍️ 点我写上这一步'}
+    ],
+    8:[
+      {t:'第 1 步 · body 代表整个网页', d:'想让整张网页有个背景色，就给 <code>body</code> 设置 <code>background</code>。body 就是"网页的身体"，包住所有能看见的东西。', b:'👍 懂了'},
+      {t:'第 2 步 · 加一行背景色', d:'在 CSS 的 body 大括号里写一行 <code>background:yellow;</code>，整个网页就变黄了。', b:'👍 加好了'},
+      {t:'第 3 步 · 完整写法', d:'点按钮看效果。', tab:'css', code:'body{\n  background:yellow;\n}', b:'✍️ 点我写上这一步'}
+    ],
+    9:[
+      {t:'第 1 步 · 文字对齐有三种', d:'<code>text-align:center</code> 居中，<code>left</code> 靠左，<code>right</code> 靠右。就像 Word 里的对齐按钮。', b:'👍 懂了'},
+      {t:'第 2 步 · 把文字挪到中间', d:'把 <code>text-align: ;</code> 补成 <code>text-align:center;</code>，左边文字立刻跑到中间。', b:'👍 改好了'},
+      {t:'第 3 步 · 完整写法', d:'点按钮看效果。', tab:'css', code:'h1{\n  text-align:center;\n}', b:'✍️ 点我写上这一步'}
+    ],
+    10:[
+      {t:'第 1 步 · 什么是圆角', d:'<code>border-radius</code> 让方块变圆润。苹果 App 图标那种圆角就是它做的。<b>数字越大越圆</b>。', b:'👍 懂了'},
+      {t:'第 2 步 · 给卡片加圆角', d:'在 <code>.card</code> 的大括号里加一行 <code>border-radius:20px;</code>，蓝色方块的四个角就变圆了。', b:'👍 加好了'},
+      {t:'第 3 步 · 完整写法', d:'点按钮看效果。', tab:'css', code:'.card{\n  background:#007aff;\n  color:#fff;\n  padding:30px;\n  border-radius:20px;\n}', b:'✍️ 点我写上这一步'}
+    ],
+    11:[
+      {t:'第 1 步 · JavaScript 让网页"活"起来', d:'前面 HTML 和 CSS 都是"静态"的。JS 才能让网页<b>响应你的操作</b>：点按钮有反应、数字会变。', b:'👍 懂了'},
+      {t:'第 2 步 · onclick = 被点击时', d:'在按钮标签里写 <code>onclick="..."</code>，引号里放点击时要执行的代码。<code>alert(\'你好\')</code> 会弹出一个小窗口。', b:'👍 懂了'},
+      {t:'第 3 步 · 给按钮装上点击', d:'把按钮改成带 onclick 的样子，然后点左边预览的按钮试试！', tab:'html', code:'<h2>点我试试</h2>\n<button onclick="alert(\'你好\')">点我弹窗</button>', b:'✍️ 点我写上这一步'}
+    ],
+    12:[
+      {t:'第 1 步 · 变量是装东西的盒子', d:'<code>let n = 0;</code> 表示准备一个叫 n 的盒子，里面放数字 0。<code>n++</code> 是让 n <b>加 1</b> 的简写（等于 n = n + 1）。', b:'👍 懂了'},
+      {t:'第 2 步 · 找到页面上的元素', d:'<code>document.getElementById("out")</code> 意思是"在整个网页里找 id 叫 out 的那个元素"。找到后才能改它的文字。', b:'👍 懂了'},
+      {t:'第 3 步 · 让按钮给数字加 1', d:'在按钮的点击函数里写两行：<code>n++;</code> 让数字加 1，<code>document.getElementById("out").textContent = n;</code> 把新数字显示出来。点左边按钮试试！', tab:'js', code:'let n = 0;\ndocument.getElementById("btn").onclick = function(){\n  n++;\n  document.getElementById("out").textContent = n;\n};', b:'✍️ 点我写上这一步'}
+    ],
+    13:[
+      {t:'第 1 步 · console.log 是什么', d:'写代码时想知道"程序走到哪了""变量现在是多少"，就用 <code>console.log(内容)</code>。它会打印到下方的<b>控制台</b>里。', b:'👍 懂了'},
+      {t:'第 2 步 · 打印一句话', d:'在点击函数里写 <code>console.log("你好，控制台！");</code>，然后点左边按钮，去下方控制台看输出。', b:'👍 懂了'},
+      {t:'第 3 步 · 完整写法', d:'点按钮看完整代码。', tab:'js', code:'document.getElementById("btn").onclick = function(){\n  console.log("你好，控制台！");\n};', b:'✍️ 点我写上这一步'}
+    ],
+    14:[
+      {t:'第 1 步 · if 就是"如果"', d:'<code>if (条件) { 成立时做的事 } else { 否则做的事 }</code>。就像"如果下雨就带伞，否则不带"。', b:'👍 懂了'},
+      {t:'第 2 步 · 两个等号才是比较', d:'判断"相等"要写 <code>==</code>（两个等号）。<b>一个等号 = 是赋值</b>（把右边塞进左边），千万别混。', b:'👍 懂了'},
+      {t:'第 3 步 · 写个猜数字判断', d:'在按钮函数里写：如果猜的数 g 等于答案 answer，就显示"对了！"，否则显示"错了，再试"。', tab:'js', code:'var answer = 7;\ndocument.getElementById("btn").onclick = function(){\n  var g = Number(document.getElementById("inp").value);\n  if(g == answer){ document.getElementById("out").textContent = "对了！"; }else{ document.getElementById("out").textContent = "错了，再试"; }\n};', b:'✍️ 点我写上这一步'}
+    ],
+    15:[
+      {t:'第 1 步 · 毕业作品要做的事', d:'最后一关把学的都用上：变量记数字、函数响应点击、if 做判断。做一个能加能减、还能显示"正数/零或负数"的计数器。', b:'👍 准备好了'},
+      {t:'第 2 步 · 在 show() 里补判断', d:'示例里已有加1、减1按钮。你只要在 <code>show()</code> 函数里写上：如果 n&gt;0 就显示"正数"，否则显示"零或负数"。', b:'👍 懂了'},
+      {t:'第 3 步 · 完成毕业作品！', d:'点按钮写上完整代码，然后多戳几次 +1 和 -1，看提示文字跟着变。你毕业啦！🎉', tab:'js', code:'var n = 0;\nfunction show(){\n  document.getElementById("num").textContent = n;\n  if(n>0){ document.getElementById("msg").textContent = "正数"; }else{ document.getElementById("msg").textContent = "零或负数"; }\n}\ndocument.getElementById("add").onclick = function(){ n++; show(); };\ndocument.getElementById("sub").onclick = function(){ n--; show(); };\nshow();', b:'✍️ 点我写上这一步'}
+    ]
+  };
+  var stepState = {n:1, i:0, done:{}};
+
+  function stepKey(){ return stepState.n + ':' + stepState.i; }
+  function stepLesson(n){
+    for(var i=0;i<LESSONS.length;i++) if(LESSONS[i].n===n) return LESSONS[i];
+    return null;
+  }
+  function renderStepClass(){
+    var box=$('lcBody');
+    var n=stepState.n, steps=STEPS[n];
+    if(!steps){ stepState.n=1; n=1; steps=STEPS[1]; }
+    if(stepState.i>=steps.length) stepState.i=steps.length-1;
+    var L=stepLesson(n);
+    var total=0;
+    for(var k in STEPS) total+=STEPS[k].length;
+    var doneCount=0;
+    for(var kk in stepState.done) if(stepState.done[kk]) doneCount++;
+    var html='<div class="lc-progress"><span>🪜 手把手课堂</span><div class="lc-progress-bar"><i style="width:'+Math.round(doneCount/total*100)+'%"></i></div><span>'+doneCount+' / '+total+' 步</span></div>';
+    html+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap">';
+    html+='<button class="mbtn" data-act="stepprev" '+(n<=1?'disabled':'')+'>← 上一关</button>';
+    html+='<span style="font-weight:600;font-size:14px">第 '+n+' 关 · '+(L?esc(L.title):'')+'</span>';
+    html+='<button class="mbtn" data-act="stepnext" '+(n>=LESSONS.length?'disabled':'')+'>下一关 →</button>';
+    html+='<span style="font-size:11px;color:var(--dim)">（未解锁的关也能先看讲解）</span></div>';
+    html+='<div class="lc-detail" style="background:var(--panel)">';
+    steps.forEach(function(st,i){
+      var isCur=i===stepState.i, isDone=!!stepState.done[n+':'+i];
+      html+='<div class="lc-step'+(isCur?' cur':'')+(isDone?' done':'')+'" data-step="'+i+'">';
+      html+='<div class="lc-step-h"><span class="lc-step-n">'+(isDone?'✅':(i+1))+'</span><b>'+st.t+'</b>'+(st.tab?'<span class="lc-step-tab">'+st.tab.toUpperCase()+'</span>':'')+'</div>';
+      if(isCur){
+        html+='<div class="lc-step-d">'+st.d+'</div>';
+        html+='<div class="lc-step-act"><button class="mbtn primary" data-act="stepdo" data-i="'+i+'">'+st.b+'</button>';
+        html+='<button class="mbtn" data-act="stepnav" data-i="'+(i+1)+'" '+(i>=steps.length-1?'disabled':'')+'>下一步 →</button></div>';
+      } else if(isDone){
+        html+='<div class="lc-step-d" style="color:var(--dim);font-size:12px">✓ 已完成</div>';
+      }
+      html+='</div>';
+    });
+    html+='<div class="lc-btns" style="margin-top:14px">';
+    html+='<button class="mbtn" data-act="stepcheck">✅ 检查这一关</button>';
+    html+='<button class="mbtn" data-act="stepreset">🔄 从头再学这关</button>';
+    html+='<button class="mbtn" data-act="stepopen">🚀 打开代码区自己试</button>';
+    html+='</div><div class="lc-hint" id="lcStepHint"></div>';
+    html+='</div>';
+    box.innerHTML=html;
+    bindLcActions();
+  }
+
+  function stepDo(i){
+    var steps=STEPS[stepState.n]; if(!steps) return;
+    var st=steps[i]; if(!st) return;
+    if(st.code && st.tab){
+      // 切到对应标签并填入这一步的完整代码
+      state[st.tab]=st.code;
+      var w=currentWork(); if(w) w[st.tab]=st.code;
+      switchTab(st.tab);
+      syncEditorFromState();
+      renderPreview('full');
+      save();
+      showToast('✍️ 已写好这一步的代码，看左边预览！');
+    } else {
+      showToast('👍 好，继续下一步');
+    }
+    stepState.done[stepKey()]=true;
+    if(i<steps.length-1) stepState.i=i+1;
+    renderStepClass();
+  }
+  function stepCheck(){
+    if(monacoReady){ state.html=models.html.getValue(); state.css=models.css.getValue(); state.js=models.js.getValue(); }
+    else if(fallbackEl){ state[state.tab]=fallbackEl.value; }
+    var n=stepState.n, L=stepLesson(n);
+    var ok=false;
+    if(L){ try{ ok=!!L.check(); }catch(e){ ok=false; } }
+    var hint=$('lcStepHint');
+    if(ok){
+      if(learn.done.indexOf(n)<0){ learn.done.push(n); saveLearn(); }
+      if(hint){ hint.style.color='#34c759'; hint.innerHTML='🎉 <b>过关啦！</b> 你已经学会第 '+n+' 关。'+(n<LESSONS.length?' 点"下一关"继续。':' 全部通关，恭喜毕业！'); }
+      showToast('🎉 第 '+n+' 关通过！');
+    } else {
+      if(hint){ hint.style.color='var(--yel)'; hint.textContent='还差一点点～ 把这一步的代码写上（点"点我写上这一步"），或看提示再试试。'; }
+      showToast('再试试，你快做到了 💪');
+    }
+  }
+
 
   /* ---------- 编程学习中心 ---------- */
   var LEARN_KEY = 'livecoder.learn.v1';
@@ -13484,7 +13669,8 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     renderLearn();
   }
   function renderLearn(){
-    if(learn.tab==='quest') renderQuest();
+    if(learn.tab==='step') renderStepClass();
+    else     if(learn.tab==='quest') renderQuest();
     else if(learn.tab==='handbook') renderHandbook();
     else if(learn.tab==='dict') renderDict();
     else if(learn.tab==='badges') renderBadges();
@@ -13667,6 +13853,13 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
           }
           else if(act==='fillans') fillAnswer(parseInt(el.getAttribute('data-n'),10));
           else if(act==='back') renderQuest();
+          else if(act==='stepprev'){ stepState.n=Math.max(1,stepState.n-1); stepState.i=0; renderStepClass(); }
+          else if(act==='stepnext'){ stepState.n=Math.min(LESSONS.length,stepState.n+1); stepState.i=0; renderStepClass(); }
+          else if(act==='stepdo'){ stepDo(parseInt(el.getAttribute('data-i'),10)); }
+          else if(act==='stepnav'){ var ni=parseInt(el.getAttribute('data-i'),10); if(ni<STEPS[stepState.n].length){ stepState.i=ni; renderStepClass(); } }
+          else if(act==='stepcheck'){ stepCheck(); }
+          else if(act==='stepreset'){ if(confirm('把这一关的步骤重新走一遍？')){ for(var kk in stepState.done){ if(kk.indexOf(stepState.n+':')===0) delete stepState.done[kk]; } stepState.i=0; renderStepClass(); } }
+          else if(act==='stepopen'){ closeModal('learnOverlay'); switchTab('html'); setStatus('第 '+stepState.n+' 关已打开，去右边改代码吧！'); }
           else if(act==='copy'){
             var txt=el.getAttribute('data-c');
             learnCopy(txt, function(){ showToast('📋 已复制：'+txt); });
