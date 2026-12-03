@@ -147,6 +147,9 @@ iframe{display:block;width:100%;height:100%;border:0;background:#fff}
   .lc-step-d code{background:var(--panel);padding:1px 6px;border-radius:5px;font:12px Consolas,monospace;color:var(--yel)}
   .lc-step-act{margin:10px 0 0 33px;display:flex;gap:8px;flex-wrap:wrap}
   .lc-step-act .mbtn{font-size:12px;padding:8px 14px}
+  .lc-pass{background:linear-gradient(135deg,rgba(52,199,89,.14),rgba(90,200,250,.10));border:1px solid #34c759;border-radius:14px;padding:14px 16px;margin:12px 0;text-align:center;color:#34c759;font-size:15px;line-height:1.7}
+  .lc-pass b{font-size:17px}
+  .lc-pass div{color:var(--fg);font-size:13px;opacity:.9;margin:2px 0 4px}
 /* 手册 */
 .lc-hand-group{margin-bottom:18px}
 .lc-hand-group h3{font-size:14px;color:var(--acc);margin:0 0 8px}
@@ -10729,7 +10732,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
         <button class="sync-tab" data-stab="recv">📥 我要收作品</button>
       </div>
       <div class="sync-pane" id="syncSend">
-        <p style="color:var(--dim);font-size:13px;line-height:1.6;margin:0 0 12px">把下面二维码给另一台设备扫，或复制同步码发过去（微信/QQ 都行）。<b>包含全部作品</b>，不上传服务器。</p>
+        <p style="color:var(--dim);font-size:13px;line-height:1.6;margin:0 0 12px"><b>把二维码给另一台设备扫一下</b>，对方相机/微信扫一扫就会自动打开网页、导入全部作品——不用复制粘贴！也可以复制下面的同步码发过去。数据不上传服务器。</p>
         <div class="sync-qr" id="syncQr"></div>
         <textarea class="sync-code" id="syncCodeOut" readonly placeholder="点下面按钮生成同步码"></textarea>
         <div class="sync-btns">
@@ -10739,11 +10742,11 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
         <p style="font-size:11px;color:var(--dim);margin:12px 0 0">💡 作品多的话同步码会很长，建议用二维码；或者用「📤 备份 / 📥 导入」传文件。</p>
       </div>
       <div class="sync-pane" id="syncRecv" style="display:none">
-        <p style="color:var(--dim);font-size:13px;line-height:1.6;margin:0 0 12px">把另一台设备给的同步码粘贴进来，点「导入」即可拿到全部作品。</p>
+        <p style="color:var(--dim);font-size:13px;line-height:1.6;margin:0 0 12px">如果对方发来的是<b>二维码</b>，直接用相机/微信扫一扫，会自动打开网页导入，根本不用进这里。如果对方发来的是一段<b>文字同步码</b>，就粘在下面点导入。</p>
         <textarea class="sync-code" id="syncCodeIn" placeholder="在这里粘贴同步码…"></textarea>
         <div class="sync-btns">
           <button class="mbtn primary" id="syncImportBtn">📥 导入作品</button>
-          <button class="mbtn" id="syncScanBtn">📷 扫二维码</button>
+          <button class="mbtn" id="syncScanBtn">📷 扫对方的码</button>
         </div>
         <video id="syncVideo" style="display:none;width:100%;border-radius:10px;margin-top:10px"></video>
         <canvas id="syncScanCanvas" style="display:none"></canvas>
@@ -11355,6 +11358,21 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     try{ document.execCommand('copy'); }catch(e){}
     document.body.removeChild(ta);
   }
+  var pendingSyncData = null;
+  function loadSyncFromHash(){
+    var h = location.hash || '';
+    if(h.indexOf('#sync=') !== 0) return false;
+    try{
+      var json = LZString.decompressFromEncodedURIComponent(h.slice(6));
+      if(!json) return false;
+      var d = JSON.parse(json);
+      if(!d || !Array.isArray(d.works) || !d.works.length) return false;
+      pendingSyncData = d;
+      try{ history.replaceState(null, '', location.pathname + location.search); }
+      catch(e){ location.hash = ''; }
+      return true;
+    }catch(e){ return false; }
+  }
   var pendingShareData = null;
   function loadShareFromHash(){
     var h = location.hash || '';
@@ -11389,6 +11407,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 
   /* ---------- 🔑 同步码：把全部作品压缩成一串码，二维码/文字传递，不上传服务器 ---------- */
   var SYNC_PREFIX = 'LC1:';
+  var SHARE_SITE = 'https://miaojinzhe.github.io/livecoder/';
   var syncQR = null, syncScanner = null, syncStream = null;
   function syncTab(which){
     var tabs = document.querySelectorAll('.sync-tab');
@@ -11405,15 +11424,18 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
         return { id:w.id, name:w.name, html:w.html, css:w.css||'', js:w.js||'', template:w.template||'', fav:!!w.fav, updatedAt:w.updatedAt||Date.now() };
       })
     };
-    var code = SYNC_PREFIX + LZString.compressToEncodedURIComponent(JSON.stringify(payload));
+    var packed = LZString.compressToEncodedURIComponent(JSON.stringify(payload));
+    var code = SYNC_PREFIX + packed;
     $('syncCodeOut').value = code;
     var box = $('syncQr');
     box.innerHTML = '';
+    // 二维码编成网址：手机相机/微信扫一扫直接打开网页并自动导入，无需手动复制
+    var qrText = SHARE_SITE + '#sync=' + packed;
     try{
-      if(typeof QRCode === 'function') syncQR = new QRCode(box, { text:code, width:200, height:200, colorDark:'#1d1d1f', colorLight:'#ffffff', correctLevel:QRCode.CorrectLevel.M });
+      if(typeof QRCode === 'function') syncQR = new QRCode(box, { text:qrText, width:200, height:200, colorDark:'#1d1d1f', colorLight:'#ffffff', correctLevel:QRCode.CorrectLevel.M });
       else box.textContent = '（二维码库未加载，请直接复制同步码）';
     }catch(e){ box.textContent = '（二维码生成失败，请直接复制同步码）'; }
-    setStatus('同步码已生成（' + works.length + ' 个作品）');
+    setStatus('同步码已生成（' + works.length + ' 个作品），扫码即可自动导入');
   }
   function applySyncData(d){
     if(!d || !Array.isArray(d.works) || !d.works.length) throw new Error('同步码内容不对');
@@ -13019,6 +13041,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   function init(){
     fallbackEl = $('fallbackEditor');
     loadSettings();
+    loadStep();
     var tsel = $('templateSelect');
     var ph = document.createElement('option');
     ph.value = ''; ph.textContent = '选择示例新建…';
@@ -13032,10 +13055,17 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 
     var restored = loadData();
     var viewData = loadViewFromHash();
-    var shared = viewData ? false : loadShareFromHash();
+    var syncLoaded = viewData ? false : loadSyncFromHash();
+    var shared = (viewData || syncLoaded) ? false : loadShareFromHash();
     loadSnapshots();
     loadTrash();
-    if(!restored && !shared){
+    if(syncLoaded && pendingSyncData){
+      works = pendingSyncData.works.map(function(w){
+        return { id:w.id||uid(), name:String(w.name||'同步作品').slice(0,40), html:w.html, css:w.css||'', js:w.js||'', template: TEMPLATES[w.template]?w.template:'', fav:!!w.fav, updatedAt:w.updatedAt||Date.now() };
+      });
+      currentId = works[0].id;
+    }
+    if(!restored && !shared && !syncLoaded){
       works = [{ id:uid(), name:'我的作品', html:TEMPLATES.hello.html, css:TEMPLATES.hello.css, js:TEMPLATES.hello.js, template:'hello', updatedAt:Date.now() }];
       currentId = works[0].id;
     }
@@ -13051,6 +13081,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     renderPreview('full');
     applySettings();
     if(shared){ save(); setStatus('已加载朋友分享的作品'); setTimeout(function(){ showShowcase(pendingShareData); }, 600); }
+    else if(syncLoaded){ save(); setTimeout(function(){ showToast('🔑 已从二维码导入 '+works.length+' 个作品'); }, 700); }
     else if(restored) setStatus('已恢复上次的作品');
     checkBackupReminder();
     if(viewData){ setTimeout(function(){ openStandaloneView(pendingViewData||viewData); }, 150); }
@@ -13358,7 +13389,10 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       {t:'第 3 步 · 完成毕业作品！', d:'点按钮写上完整代码，然后多戳几次 +1 和 -1，看提示文字跟着变。你毕业啦！🎉', tab:'js', code:'var n = 0;\nfunction show(){\n  document.getElementById("num").textContent = n;\n  if(n>0){ document.getElementById("msg").textContent = "正数"; }else{ document.getElementById("msg").textContent = "零或负数"; }\n}\ndocument.getElementById("add").onclick = function(){ n++; show(); };\ndocument.getElementById("sub").onclick = function(){ n--; show(); };\nshow();', b:'✍️ 点我写上这一步'}
     ]
   };
-  var stepState = {n:1, i:0, done:{}};
+  var stepState = {n:1, i:0, done:{}, passed:{}};
+  var STEP_KEY = 'livecoder.step.v1';
+  function saveStep(){ try{ localStorage.setItem(STEP_KEY, JSON.stringify(stepState)); }catch(e){} }
+  function loadStep(){ try{ var d=JSON.parse(localStorage.getItem(STEP_KEY)||'null'); if(d && typeof d.n==='number'){ stepState.n=d.n; stepState.i=d.i||0; stepState.done=d.done||{}; stepState.passed=d.passed||{}; } }catch(e){} }
 
   function stepKey(){ return stepState.n + ':' + stepState.i; }
   function stepLesson(n){
@@ -13395,6 +13429,9 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       }
       html+='</div>';
     });
+    if(stepState.passed[n]){
+      html+='<div class="lc-pass">🎉 <b>第 '+n+' 关，过关啦！</b><div>'+(n<LESSONS.length?'照着做就能学会，你做到了！':'全部通关，恭喜毕业！')+'</div>'+(n<LESSONS.length?'<button class="mbtn primary" data-act="stepnext" style="margin-top:10px">下一关 →</button>':'')+'</div>';
+    }
     html+='<div class="lc-btns" style="margin-top:14px">';
     html+='<button class="mbtn" data-act="stepcheck">✅ 检查这一关</button>';
     html+='<button class="mbtn" data-act="stepreset">🔄 从头再学这关</button>';
@@ -13421,24 +13458,35 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       showToast('👍 好，继续下一步');
     }
     stepState.done[stepKey()]=true;
+    var wn=stepState.n;
     if(i<steps.length-1) stepState.i=i+1;
+    saveStep();
     renderStepClass();
+    if(i===steps.length-1 && st.code && st.tab) setTimeout(function(){ completeStep(wn); }, 250);
+  }
+  function allStepsDone(n){
+    var steps=STEPS[n]; if(!steps) return false;
+    for(var i=0;i<steps.length;i++) if(!stepState.done[n+':'+i]) return false;
+    return true;
+  }
+  function completeStep(n){
+    var L=stepLesson(n), realOk=false;
+    if(L){ try{ realOk=!!L.check(); }catch(e){} }
+    if(!allStepsDone(n) && !realOk) return false;
+    if(learn.done.indexOf(n)<0){ learn.done.push(n); saveLearn(); }
+    stepState.passed[n]=true;
+    saveStep(); renderStepClass();
+    showToast('🎉 第 '+n+' 关通过！');
+    return true;
   }
   function stepCheck(){
     if(monacoReady){ state.html=models.html.getValue(); state.css=models.css.getValue(); state.js=models.js.getValue(); }
     else if(fallbackEl){ state[state.tab]=fallbackEl.value; }
-    var n=stepState.n, L=stepLesson(n);
-    var ok=false;
-    if(L){ try{ ok=!!L.check(); }catch(e){ ok=false; } }
+    var n=stepState.n;
+    if(completeStep(n)) return;
     var hint=$('lcStepHint');
-    if(ok){
-      if(learn.done.indexOf(n)<0){ learn.done.push(n); saveLearn(); }
-      if(hint){ hint.style.color='#34c759'; hint.innerHTML='🎉 <b>过关啦！</b> 你已经学会第 '+n+' 关。'+(n<LESSONS.length?' 点"下一关"继续。':' 全部通关，恭喜毕业！'); }
-      showToast('🎉 第 '+n+' 关通过！');
-    } else {
-      if(hint){ hint.style.color='var(--yel)'; hint.textContent='还差一点点～ 把这一步的代码写上（点"点我写上这一步"），或看提示再试试。'; }
-      showToast('再试试，你快做到了 💪');
-    }
+    if(hint){ hint.style.color='var(--yel)'; hint.textContent='还差一点点～ 照着上面的步骤点一遍「点我写上这一步」，就能过关。'; }
+    showToast('再试试，你快做到了 💪');
   }
 
 
@@ -13659,6 +13707,9 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 
   function openLearn(){
     loadLearn();
+    if(!learn.done.length) learn.tab='step';
+    var _ts=document.querySelectorAll('.lc-tab');
+    for(var _i=0;_i<_ts.length;_i++) _ts[_i].classList.toggle('active', _ts[_i].getAttribute('data-lctab')===learn.tab);
     renderLearn();
     openModal('learnOverlay');
   }
